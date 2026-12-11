@@ -14,7 +14,7 @@ from simulator.pulse_simulator import generate_readings
 
 def send_readings(base_url: str, token: str, device_id: str, pulses: int, interval_ms: int) -> int:
     if not token:
-        raise ValueError("provide --token or set SGM_API_TOKEN")
+        raise ValueError("provide --token or set SGM_DEVICE_KEY / SGM_API_TOKEN")
     sent = 0
     for reading in generate_readings(
         device_id=device_id,
@@ -50,7 +50,7 @@ def send_readings(base_url: str, token: str, device_id: str, pulses: int, interv
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://127.0.0.1:8000")
-    parser.add_argument("--token", default=os.environ.get("SGM_API_TOKEN", ""))
+    parser.add_argument("--token", default=os.environ.get("SGM_DEVICE_KEY") or os.environ.get("SGM_API_TOKEN", ""))
     parser.add_argument("--device-id", default="sgm-lab-001")
     parser.add_argument("--pulses", type=int, default=5)
     parser.add_argument("--interval-ms", type=int, default=1000)

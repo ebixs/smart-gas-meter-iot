@@ -1,20 +1,23 @@
 # Hardware release readiness matrix
 
-**Current state: engineering definition only — not ready for fabrication.**
+**Current state (2026-12-11): native CAD exists and is ERC/DRC clean, but nothing is released for fabrication.** Both boards await second-engineer review; the modem board's module footprint is still provisional; no bench, radio or certification work has been done.
 
 | Deliverable | State | What is needed to call it complete |
 |---|---|---|
 | Product architecture | Drafted | Review against deployment country and actual meter interface |
 | Requirements: telemetry, AI, billing, tamper | Drafted | Confirm units, retention, forecast horizon, tariff/legal model |
-| Controller and interface concept | Candidate | Confirm module SKU, memory, antenna keep-out and firmware needs |
-| Cellular modem | Not selected | Confirm deployment country/operator, LTE bands, SIM/eSIM and certification |
+| Controller (ESP32-S3-WROOM-1-N8) | Selected | Confirm memory and antenna keep-out on the built board |
+| Cellular modem | Selected: Quectel EC200U-EU (LTE Cat 1) on a daughterboard | Confirm deployment country/operator, LTE bands, SIM/eSIM and certification route |
 | Power architecture | Provisional | Confirm external DC range, battery autonomy and environmental range |
-| Native schematic | Not yet produced/verified | Create in KiCad with real symbols, footprints, values, power and protection circuitry; run ERC |
-| Native PCB | Not yet produced/verified | Place actual footprints, route, define stack-up and RF/power zones; run DRC |
-| 3D assembled and exploded views | Not yet produced/verified | Export from the checked PCB with verified 3D models; conceptual artwork is not a substitute |
-| BOM | Preliminary | Exact manufacturer part numbers, lifecycle, availability, alternates and assembly notes |
-| Gerbers and drill files | Not released | Export from checked PCB and inspect outputs against fabricator requirements |
-| Pick-and-place / assembly drawing | Not released | Generate from final footprints and verify rotations/origins |
+| Carrier schematic v0.2-rc1 | Native KiCad, ERC 0/0 (KiCad 9), netlist checked pin-by-pin | Second-engineer sign-off of the freeze |
+| Carrier PCB v0.2 | Routed 4-layer, DRC 0 violations / 0 unconnected / schematic parity | Hand-tune USB pair, power-layout and DFM review, sign-off |
+| Modem schematic + PCB v0.1 | Native KiCad, ERC pass, DRC 0/0 (KiCad 9 in CI) | **Replace the provisional EC200U footprint with Quectel's file**, re-place, re-route, review RF line against the real stack-up |
+| 3D assembled and exploded views | Exported from the checked PCBs ([boards pages](visualization/boards/)) | Re-export after the modem footprint change |
+| BOM | Every fitted part has an MPN + LCSC code on both boards ([system BOM](BOM-system.md)) | Confirm VBAT TVS and SIM-holder size; check stock and lifecycle on the day; owner approval before any order |
+| Gerbers and drill files | Review artefacts only (carrier) | Re-export after sign-off and inspect against the fabricator's rules |
+| Pick-and-place / assembly drawing | Review artefacts only | Verify rotations/origins with the assembler's preview |
+| Firmware | Builds and passes host tests in CI | Run on real boards on the bench |
+| Server (API) | Per-device keys, PostgreSQL support, migrations, CI on PostgreSQL 16 | TLS, rate limiting, backups, key storage on the device, threat model |
 | Electrical bench verification | Not run | Build isolated low-voltage test fixture and record results |
 | Radio validation | Not run | Test actual modem/SIM/operator/bands and antenna in intended region |
 | Product certification | Not done | Qualified review of metrology, gas safety, EMC, radio, cybersecurity and local law |
@@ -29,3 +32,15 @@ Do not label the design manufacturing-ready until native CAD exists, ERC/DRC res
 - Isolated low-voltage power and input.
 - No live gas installation, mains wiring, unknown sensor signals or valve-control outputs.
 - No purchase or fabrication without explicit owner approval.
+
+## What only the owner can do next (in order)
+
+1. **Send Quectel's `EC200U Series Footprint & Part` file** (or the KiCad zip from componentsearchengine.com). The modem
+   footprint is then replaced, the board re-placed and re-routed, and the 3D pages and PDF regenerated.
+2. **Second-engineer review** of both schematics and both layouts, using the [system BOM](BOM-system.md), the DRC/ERC
+   reports and the open items in [`kicad-modem/README.md`](kicad-modem/README.md).
+3. **Approve an order** (boards + assembly + the off-board items in the system BOM). Nothing is ordered without it.
+4. **Bench bring-up** on an isolated low-voltage bench with synthetic pulses only, following the
+   [bring-up test plan](board-v0.1-bringup-test-plan.md); record every result.
+5. **Radio test** with the chosen operator's SIM and antenna in the target region.
+6. **Certification route** with qualified labs: metrology, gas safety, EMC, radio, cybersecurity, local law.

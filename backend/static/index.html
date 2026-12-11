@@ -35,7 +35,7 @@
   <section>
     <h2>Local API connection</h2>
     <label for="token">Development bearer token</label>
-    <input id="token" type="password" autocomplete="off" placeholder="Paste SGM_API_TOKEN">
+    <input id="token" type="password" autocomplete="off" placeholder="Paste the operator token (SGM_API_TOKEN)">
     <label for="device">Device ID</label>
     <input id="device" value="sgm-lab-001">
     <p>The token stays in this page's memory and is not saved to browser storage.</p>
@@ -57,7 +57,7 @@
       <pre id="report">No report loaded.</pre>
     </section>
   </div>
-  <footer>Development interface only. Use a trusted local network, a temporary development token, and synthetic data. API authentication is currently a shared bearer token, not per-device identity.</footer>
+  <footer>Development interface only. Use a trusted local network, a temporary development token, and synthetic data. Reads need the operator token; each meter uploads with its own device key, which cannot read data.</footer>
 </main>
 <script>
   const $ = id => document.getElementById(id);

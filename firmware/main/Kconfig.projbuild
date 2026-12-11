@@ -74,8 +74,13 @@ menu "Smart Gas Meter (bench prototype)"
         default "http://192.168.1.10:8000/api/v1/readings/batch"
 
     config SGM_API_TOKEN
-        string "Bearer token (development only)"
+        string "Device key (bearer)"
         default ""
+        help
+            The device key issued for this meter by `python -m backend.devices create <id>`
+            or POST /api/v1/devices (starts with sgmd_). The server accepts it only for
+            readings of that device_id. On a bench server the operator token also works.
+            Stored in plain configuration: do not reuse a production key on a dev board.
 
     config SGM_WIFI_SSID
         string "Wi-Fi SSID"
