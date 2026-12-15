@@ -1,10 +1,10 @@
 // Bilingual notes for the modem daughterboard v0.1 exploded model. Values, references and nets come from
 // hardware/kicad-modem/design_modem_v01.py; EC200U facts from the Quectel EC200U Series Hardware Design V1.0.
-// The EC200U footprint on this board is PROVISIONAL (see hardware/kicad-modem/README.md).
+// The EC200U footprint is drawn from Quectel's hardware design guide (see hardware/kicad-modem/FOOTPRINT_EC200U.md).
 
 export const SECTIONS = [
   { id: "stack", en: "Layer stack (4 layers)", fa: "لایه‌های بُرد (۴ لایه)", noteEn: "Slabs are drawn thicker and pulled apart so each layer's real artwork can be seen.", noteFa: "لایه‌ها ضخیم‌تر و جدا از هم کشیده شده‌اند تا طرح واقعی هر لایه دیده شود." },
-  { id: "module", en: "LTE module and its power", fa: "ماژول LTE و تغذیهٔ آن", noteEn: "The EC200U footprint is provisional until Quectel's footprint file replaces it.", noteFa: "ردپای EC200U موقت است تا فایل رسمی Quectel جایگزین آن شود." },
+  { id: "module", en: "LTE module and its power", fa: "ماژول LTE و تغذیهٔ آن", noteEn: "The EC200U footprint is drawn from the figures of Quectel's hardware design guide; compare it with Quectel's own footprint file before ordering.", noteFa: "ردپای EC200U از روی شکل‌های راهنمای طراحی سخت‌افزار Quectel ساخته شده است؛ پیش از سفارش با فایل رسمی ردپای Quectel مقایسه شود." },
   { id: "logic", en: "Control and level shifting", fa: "کنترل و تبدیل سطح ولتاژ" },
   { id: "sim", en: "SIM and antenna", fa: "سیم‌کارت و آنتن" },
   { id: "bench", en: "Carrier link and bench access", fa: "اتصال به بُرد حامل و دسترسی آزمایشگاهی" },
@@ -16,8 +16,8 @@ const C = (id, sec, refs, en, fa, facts = [], spin = 25, x = 0.45) => ({ id, sec
 export const ITEMS = [
   // ---------------- layers ----------------
   L("topmask", 1, 25,
-    { name: "Top solder mask and silkscreen", does: "Green mask with openings for every pad, and the printing: the board name, ANT, SIM, NET and BOOT labels, and the warning FOOTPRINT PROVISIONAL next to the module." },
-    { name: "لاک محافظ و چاپ رویی", does: "لاک سبز با دریچه برای هر پد، و نوشته‌ها: نام بُرد، برچسب‌های ANT، SIM، NET و BOOT و هشدار «ردپای موقت» کنار ماژول." }),
+    { name: "Top solder mask and silkscreen", does: "Green mask with openings for every pad, and the printing: the board name, ANT, SIM, NET and BOOT labels, and a note next to the module saying where its footprint comes from." },
+    { name: "لاک محافظ و چاپ رویی", does: "لاک سبز با دریچه برای هر پد، و نوشته‌ها: نام بُرد، برچسب‌های ANT، SIM، NET و BOOT و یادداشتی کنار ماژول دربارهٔ منبع ردپای آن." }),
   L("fcu", 1, 25,
     { name: "Top copper (F.Cu)", does: "Module pads, the 50 Ω antenna line, the SIM traces and most signals, with a ground pour around them. Short tracks and vias drop every ground and VBAT pad to the planes below." },
     { name: "مس رویی (F.Cu)", does: "پدهای ماژول، خط ۵۰ اهمی آنتن، مسیرهای سیم‌کارت و بیشتر سیگنال‌ها، با سطح زمین در اطرافشان. مسیرهای کوتاه و ویاها هر پد زمین و VBAT را به صفحه‌های زیرین می‌رسانند." },
@@ -40,7 +40,7 @@ export const ITEMS = [
   C("ec200u", "module", ["U1"],
     { name: "Quectel EC200U-EU", does: "The LTE Cat 1 module that carries the readings to the server and sends the SMS fallback. It runs from VBAT directly and talks 1.8 V logic. 80 edge pads plus 64 pads underneath, 28 × 31 mm." },
     { name: "ماژول Quectel EC200U-EU", does: "ماژول LTE گربهٔ ۱ که خوانش‌ها را به سرور می‌رساند و پیامک پشتیبان را می‌فرستد. مستقیم از VBAT تغذیه می‌شود و منطق ۱٫۸ ولتی دارد. ۸۰ پد کناری و ۶۴ پد زیرین، ۲۸ × ۳۱ میلی‌متر." },
-    [{ en: "VBAT 3.3–4.3 V, 3.8 V nominal; up to 2 A in bursts", fa: "VBAT ‏۳٫۳ تا ۴٫۳ ولت، نامی ۳٫۸؛ تا ۲ آمپر در لحظهٔ ارسال" }, { en: "Footprint PROVISIONAL: pad positions are placeholders", fa: "ردپا موقت است: جای پدها نمایشی است" }], 30),
+    [{ en: "VBAT 3.3–4.3 V, 3.8 V nominal; up to 2 A in bursts", fa: "VBAT ‏۳٫۳ تا ۴٫۳ ولت، نامی ۳٫۸؛ تا ۲ آمپر در لحظهٔ ارسال" }, { en: "Footprint from the guide's Figures 2, 39, 40: 80 LCC + 64 LGA pads", fa: "ردپا از شکل‌های ۲، ۳۹ و ۴۰ راهنما: ۸۰ پد LCC و ۶۴ پد LGA" }], 30),
   C("vbat", "module", ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "D1"],
     { name: "VBAT reservoir", does: "Two 100 µF low-ESR tantalum capacitors hold the voltage up during transmit bursts, and at each VBAT pin pair a 100 nF / 33 pF / 10 pF ceramic set filters RF noise, as the datasheet recommends. D1 is a TVS diode (4.7 V stand-off, to be selected) against surges." },
     { name: "مخزن VBAT", does: "دو خازن تانتالیوم ۱۰۰ میکروفاراد با مقاومت سری کم، ولتاژ را هنگام ارسال نگه می‌دارند و کنار هر جفت پایهٔ VBAT یک دستهٔ سرامیکی ۱۰۰ نانو / ۳۳ پیکو / ۱۰ پیکوفاراد نویز رادیویی را می‌گیرد، طبق توصیهٔ دیتاشیت. D1 دیود TVS (ولتاژ کار ۴٫۷، هنوز انتخاب نشده) در برابر ضربه است." },
@@ -96,8 +96,8 @@ export const UI = {
   overviewKicker: { en: "Modem daughterboard v0.1 · exploded", fa: "بُرد مودم نسخهٔ ۰٫۱ · نمای انفجاری" },
   overviewTitle: { en: "The board that talks to the network", fa: "بُردی که با شبکه حرف می‌زند" },
   overviewBody: {
-    en: "A plug-in board for the Quectel EC200U-EU LTE Cat 1 module, designed in KiCad from the module's hardware design guide: a VBAT plane and reservoir, open-collector power and reset drivers, 1.8 V level shifting, a protected micro-SIM and a 50 Ω antenna line. Its module footprint is provisional, so this is a layout study, not a board to order.",
-    fa: "بُردی جداشدنی برای ماژول LTE گربهٔ ۱ مدل Quectel EC200U-EU که در KiCad و بر پایهٔ راهنمای طراحی سخت‌افزار ماژول طراحی شده است: صفحه و مخزن VBAT، راه‌اندازهای روشن‌سازی و ریست با کلکتور باز، تبدیل سطح ۱٫۸ ولت، سیم‌کارت میکرو با حفاظت و خط آنتن ۵۰ اهمی. ردپای ماژول موقت است؛ پس این یک مطالعهٔ چیدمان است، نه بُردی برای سفارش ساخت.",
+    en: "A plug-in board for the Quectel EC200U-EU LTE Cat 1 module, designed in KiCad from the module's hardware design guide: a VBAT plane and reservoir, open-collector power and reset drivers, 1.8 V level shifting, a protected micro-SIM and a 50 Ω antenna line. Its module footprint is drawn from the guide's figures, not from Quectel's CAD file, so it is a draft for review, not a board to order yet.",
+    fa: "بُردی جداشدنی برای ماژول LTE گربهٔ ۱ مدل Quectel EC200U-EU که در KiCad و بر پایهٔ راهنمای طراحی سخت‌افزار ماژول طراحی شده است: صفحه و مخزن VBAT، راه‌اندازهای روشن‌سازی و ریست با کلکتور باز، تبدیل سطح ۱٫۸ ولت، سیم‌کارت میکرو با حفاظت و خط آنتن ۵۰ اهمی. ردپای ماژول از روی شکل‌های راهنما ساخته شده، نه از فایل CAD خود Quectel؛ پس این یک پیش‌نویس برای بازبینی است، نه بُردی که الان سفارش داده شود.",
   },
   hint: { en: "Drag to turn · scroll to zoom · click any part or layer · ↑ ↓ open and close · [ ] previous and next · L language · T tour", fa: "برای چرخاندن بکشید · برای بزرگ‌نمایی اسکرول کنید · روی هر قطعه یا لایه کلیک کنید · ↑ ↓ باز و بسته · [ ] قبلی و بعدی · L زبان · T تور" },
 };
@@ -105,8 +105,8 @@ export const UI = {
 export const META = {
   file: "modem",
   title: { en: "Modem board v0.1 — exploded", fa: "بُرد مودم نسخهٔ ۰٫۱ — نمای انفجاری" },
-  subtitle: { en: "EC200U-EU · new KiCad design · provisional footprint", fa: "EC200U-EU · طراحی تازه در KiCad · ردپای موقت" },
-  badge: [{ en: "KiCad v0.1-draft · 75 × 50 mm · 4 layers · EC200U footprint PROVISIONAL", fa: "KiCad نسخهٔ 0.1-draft · ‏۷۵ × ۵۰ میلی‌متر · ۴ لایه · ردپای EC200U موقت" }, { en: "Bench use only — never connect to a live gas meter, gas line or mains", fa: "فقط برای میز آزمایش — هرگز به کنتور، لولهٔ گاز یا برق شهر وصل نشود" }],
+  subtitle: { en: "EC200U-EU · new KiCad design · footprint from the hardware guide", fa: "EC200U-EU · طراحی تازه در KiCad · ردپا از راهنمای سخت‌افزار" },
+  badge: [{ en: "KiCad v0.1-draft · 75 × 50 mm · 4 layers · EC200U footprint from HW Design V1.0", fa: "KiCad نسخهٔ 0.1-draft · ‏۷۵ × ۵۰ میلی‌متر · ۴ لایه · ردپای EC200U از راهنمای V1.0" }, { en: "Bench use only — never connect to a live gas meter, gas line or mains", fa: "فقط برای میز آزمایش — هرگز به کنتور، لولهٔ گاز یا برق شهر وصل نشود" }],
   htmlTitle: "SGM Modem Board",
   description: "Exploded, turnable bilingual model of the Smart Gas Meter EC200U modem daughterboard v0.1 built from its KiCad layout.",
 };

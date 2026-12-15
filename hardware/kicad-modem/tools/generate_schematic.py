@@ -12,9 +12,9 @@ design module. Two library items are generated here rather than copied from KiCa
 
 * ``EC200U`` symbol - pin numbers and names from the Quectel EC200U Series Hardware
   Design V1.0 pin table (only the pins this board uses, plus every GND pin, stacked).
-* ``Quectel_EC200U_PROVISIONAL`` footprint - 80 LCC + 64 LGA pads on the 28.0 x 31.0 mm
-  outline. PROVISIONAL: the pad geometry and which pad carries which number are
-  placeholders; replace with Quectel's footprint file before any layout review.
+* ``Quectel_EC200U_LCC-LGA-144`` footprint - 80 LCC + 64 LGA pads, drawn from the
+  recommended footprint and pin assignment figures of the same guide (see ec200u_pads()).
+  Not Quectel's CAD file: compare with it when it becomes available.
 
 Usage: python3 hardware/kicad-modem/tools/generate_schematic.py [--kicad-share DIR] [--check]
 """
@@ -36,7 +36,7 @@ import generate_schematic as gen  # noqa: E402  (carrier generator; imports desi
 
 PROJECT = "sgm_modem"
 SYMBOL_LIB = MODEM_DIR / "lib" / "sgm_modem.kicad_sym"
-FP_NAME = "Quectel_EC200U_PROVISIONAL"
+FP_NAME = "Quectel_EC200U_LCC-LGA-144"
 
 # Point the shared sheet writer at this board.
 gen.design = design
@@ -136,55 +136,81 @@ def library_symbols(share: Path) -> dict[str, str]:
     return stock
 
 
-# --------------------------------------------------------------------------- provisional footprint
-def lcc_pad(n: int) -> tuple[float, float, float, float]:
-    """Pad n (1..80) centre and size. Pin 1 top-left, counter-clockwise (Quectel convention).
-    31 mm sides (top/bottom) carry 20 pads; 28 mm sides carry 13 + 7 pads, all at 1.3 mm pitch."""
-    ys = [-12.35 + 1.3 * i for i in range(13)] + [4.55 + 1.3 * i for i in range(7)]
-    xs = [-12.35 + 1.3 * i for i in range(20)]
-    i, side = (n - 1) % 20, (n - 1) // 20
-    if side == 0:
-        return -15.5, ys[i], 2.0, 0.8
-    if side == 1:
-        return xs[i], 14.15, 0.8, 2.0
-    if side == 2:
-        return 15.5, ys[::-1][i], 2.0, 0.8
-    return xs[::-1][i], -14.15, 0.8, 2.0
+# --------------------------------------------------------------------------- EC200U footprint
+# Built from the Quectel EC200U Series Hardware Design V1.0:
+#   * Figure 40 "Recommended Footprint (Top View)" (p. 84) - pad sizes and positions,
+#   * Figure 39 "Module Bottom Dimensions" (p. 83) - cross-check of the inner pads,
+#   * Figure 2 "Pin Assignment (Top View)" (p. 18) - which pad carries which pin number.
+# Origin = module centre, x right, y down, top view. Every coordinate below is a stated
+# dimension of Figure 40 (pitches 1.3 / 2.0 / 1.6 / 4.8 mm, 28.50 and 31.50 pad-centre spans,
+# 2.95 mm end offset, 1.80 mm gap); a pixel measurement of the figure agrees to within 0.06 mm.
+LCC_ROW_X = [-12.15 + 1.3 * i for i in range(20)]                                  # top/bottom rows, left->right
+LCC_SIDE_Y = [-12.6 + 1.3 * i for i in range(7)] + [-3.0 + 1.3 * i for i in range(13)]  # 7 + gap 1.8 + 13, top->bottom
+LCC_ORDER = {
+    "left": [*range(1, 8), 141, 142, *range(8, 19)],          # x -15.75, top->bottom (pin 1 top-left)
+    "right": [*range(54, 47, -1), 144, 143, *range(47, 36, -1)],  # x +15.75, top->bottom
+    "bottom": [116, 115, *range(19, 37)],                      # y +14.25, left->right
+    "top": [114, 113, *range(72, 54, -1)],                     # y -14.25, left->right
+}
+LGA_SQUARE_X = {117: -11.0, 129: -13.0}                        # 2 columns x 12 rows, 1.1 mm, pitch 2.0
+LGA_GRID_X = {73: 2.4, 76: 0.8, 79: -0.8, 82: -2.4}           # centre 4 x 3, 1.1 mm, pitch 1.6
+LGA_BIG_X = {85: 8.2, 90: 5.0, 95: 1.6, 99: -1.6, 103: -5.0, 108: -8.2}   # 2.0 x 3.0 mm ground pads
 
 
-def lga_pads() -> list[tuple[int, float, float]]:
-    """64 LGA pads, 8 x 8 grid at 2.4 mm pitch, numbered 81..144 row by row (placeholder grid)."""
-    return [(81 + 8 * r + c, -8.4 + 2.4 * c, -8.4 + 2.4 * r) for r in range(8) for c in range(8)]
+def ec200u_pads() -> dict[int, tuple[str, float, float, float, float]]:
+    """pin -> (shape, x, y, size_x, size_y)."""
+    pads: dict[int, tuple[str, float, float, float, float]] = {}
+    for side, order in LCC_ORDER.items():
+        for i, pin in enumerate(order):
+            if side in ("left", "right"):
+                pads[pin] = ("oval", -15.75 if side == "left" else 15.75, LCC_SIDE_Y[i], 2.5, 0.8)
+            else:
+                pads[pin] = ("oval", LCC_ROW_X[i], 14.25 if side == "bottom" else -14.25, 0.8, 2.5)
+    pads[1] = ("rect",) + pads[1][1:]                          # square-ended pin 1, as drawn
+    for first, x in LGA_SQUARE_X.items():
+        for i in range(12):
+            pads[first + i] = ("rect", x, -11.0 + 2.0 * i, 1.1, 1.1)
+    for first, x in LGA_GRID_X.items():
+        for i, y in enumerate((-1.6, 0.0, 1.6)):
+            pads[first + i] = ("rect", x, y, 1.1, 1.1)
+    for first, x in LGA_BIG_X.items():
+        rows = (-9.6, -4.8, 0.0, 4.8, 9.6) if abs(x) != 1.6 else (-9.6, -4.8, 4.8, 9.6)
+        for i, y in enumerate(rows):
+            pads[first + i] = ("rect", x, y, 2.0, 3.0)
+    if sorted(pads) != list(range(1, 145)):
+        raise SystemExit("EC200U footprint: pad numbering is not 1..144")
+    return {n: (sh, round(x, 3), round(y, 3), sx, sy) for n, (sh, x, y, sx, sy) in pads.items()}
 
 
 def ec200u_footprint() -> str:
     lines = [f'(footprint "{FP_NAME}" (version 20221018) (generator pcbnew)',
              '  (layer "F.Cu")',
-             '  (descr "PROVISIONAL Quectel EC200U LCC+LGA footprint built from partial dimensions in the '
-             'Hardware Design V1.0. Pad geometry and pad numbering are placeholders - replace with the '
-             'Quectel EC200U Series Footprint & Part file before layout review or fabrication.")',
-             '  (tags "Quectel EC200U LTE PROVISIONAL")',
+             '  (descr "Quectel EC200U series LCC+LGA-144, 31.0 x 28.0 mm. Pads from the recommended footprint '
+             '(Figure 40) and pin numbers from the pin assignment (Figure 2) of the EC200U Series Hardware Design V1.0. '
+             'Drawn from the guide, not from Quectel\'s CAD file: check against the official footprint file when available. '
+             'Stencil 0.18-0.20 mm. Keep other parts >= 3 mm away.")',
+             '  (tags "Quectel EC200U LTE Cat1 LCC LGA")',
              '  (attr smd)',
              '  (fp_text reference "REF**" (at 0 -16.6) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
-             f'  (fp_text value "{FP_NAME}" (at 0 16.8) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
-             '  (fp_text user "PROVISIONAL FOOTPRINT" (at 0 -2) (layer "F.Fab") (effects (font (size 1.5 1.5) (thickness 0.2))))',
-             '  (fp_text user "replace with Quectel file" (at 0 1) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))']
-    w, h = 15.5, 14.0
-    for (x1, y1, x2, y2) in ((-w, -h, w, -h), (w, -h, w, h), (w, h, -w, h), (-w, h, -w, -h)):
+             f'  (fp_text value "{FP_NAME}" (at 0 16.6) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
+             '  (fp_text user "${REFERENCE}" (at 0 -12.6) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))']
+    w, h, c = 15.5, 14.0, 0.5   # module outline, C0.5 pin-1 corner
+    fab = [(-w + c, -h), (w, -h), (w, h), (-w, h), (-w, -h + c), (-w + c, -h)]
+    for (x1, y1), (x2, y2) in zip(fab, fab[1:]):
         lines.append(f'  (fp_line (start {x1} {y1}) (end {x2} {y2}) (stroke (width 0.1) (type solid)) (layer "F.Fab"))')
-    sw, sh = 16.7, 15.35
-    for (x1, y1, x2, y2) in ((-sw + 1.5, -sh, sw, -sh), (sw, -sh, sw, sh), (sw, sh, -sw, sh), (-sw, sh, -sw, -sh + 1.5)):
+    sw, sh = 17.25, 15.75       # silk clears the pad ends (x 17.0, y 15.5) by 0.25 mm
+    for (x1, y1, x2, y2) in ((-sw, -sh, sw, -sh), (sw, -sh, sw, sh), (sw, sh, -sw, sh), (-sw, sh, -sw, -sh)):
         lines.append(f'  (fp_line (start {x1} {y1}) (end {x2} {y2}) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))')
-    lines.append(f'  (fp_circle (center {-sw - 0.8} {-sh - 0.8}) (end {-sw - 0.4} {-sh - 0.8}) '
+    lines.append(f'  (fp_circle (center {-sw - 0.7} -12.6) (end {-sw - 0.35} -12.6) '
                  '(stroke (width 0.2) (type solid)) (fill solid) (layer "F.SilkS"))')
-    cw, ch = 17.0, 15.65
+    cw, ch = 17.5, 16.0
     lines.append(f'  (fp_rect (start {-cw} {-ch}) (end {cw} {ch}) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))')
-    for n in range(1, 81):
-        x, y, sx, sy = lcc_pad(n)
-        lines.append(f'  (pad "{n}" smd roundrect (at {x:.2f} {y:.2f}) (size {sx} {sy}) '
-                     '(layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.15))')
-    for n, x, y in lga_pads():
-        lines.append(f'  (pad "{n}" smd rect (at {x:.2f} {y:.2f}) (size 1.0 1.0) (layers "F.Cu" "F.Paste" "F.Mask"))')
+    for n, (shape, x, y, sx, sy) in sorted(ec200u_pads().items()):
+        extra = ""
+        if n == 108:            # pin-1 marker on the module: C0.8 chamfer, top-left corner
+            shape, extra = "roundrect", " (roundrect_rratio 0) (chamfer_ratio 0.4) (chamfer top_left)"
+        lines.append(f'  (pad "{n}" smd {shape} (at {x:.2f} {y:.2f}) (size {sx} {sy}) '
+                     f'(layers "F.Cu" "F.Paste" "F.Mask"){extra})')
     lines.append(")")
     return "\n".join(lines) + "\n"
 
@@ -192,7 +218,7 @@ def ec200u_footprint() -> str:
 # --------------------------------------------------------------------------- schematic
 BLOCK_TITLES = {
     "carrier": ("1. Carrier interface J1 (= carrier J6) and VBAT reservoir", (25.4, 30.48)),
-    "module": ("2. Quectel EC200U-EU LTE Cat 1 module (footprint PROVISIONAL)", (203.2, 76.2)),
+    "module": ("2. Quectel EC200U-EU LTE Cat 1 module", (203.2, 76.2)),
     "control": ("3. PWRKEY / RESET_N open-collector drivers (VBAT domain)", (60.96, 99.06)),
     "shift": ("4. 3.3 V <-> 1.8 V level shifting (UART + STATUS)", (60.96, 147.32)),
     "led": ("5. Network status LED (NET_STATUS)", (60.96, 198.12)),
@@ -287,7 +313,7 @@ def write_libraries(share: Path, symbols: dict[str, str], models_3d: Path | None
         encoding="utf-8")
     (MODEM_DIR / "fp-lib-table").write_text(
         f'(fp_lib_table\n  (version 7)\n  (lib (name "{design.LIB}")(type "KiCad")(uri "${{KIPRJMOD}}/lib/{design.LIB}.pretty")'
-        '(options "")(descr "Modem daughterboard footprints: KiCad 7.0.11 stock copies + PROVISIONAL EC200U"))\n)\n',
+        '(options "")(descr "Modem daughterboard footprints: KiCad 7.0.11 stock copies + EC200U from the HW Design V1.0"))\n)\n',
         encoding="utf-8")
 
 
@@ -346,7 +372,7 @@ def main() -> int:
     (MODEM_DIR / f"{PROJECT}.kicad_pro").write_text(project_file(), encoding="utf-8")
     (MODEM_DIR / f"{PROJECT}.kicad_dru").write_text(DESIGN_RULES, encoding="utf-8")
     print(f"Wrote {sch.name}: {len(design.PARTS)} parts, {len(design.expected_nets())} nets, "
-          f"{len(symbols)} library symbols; provisional EC200U footprint with 144 pads.")
+          f"{len(symbols)} library symbols; EC200U footprint with 144 pads.")
     return 0
 
 

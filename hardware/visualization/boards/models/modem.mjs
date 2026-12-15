@@ -1,5 +1,5 @@
 // Modem daughterboard v0.1 (4 layers, 75 x 50 mm): the KiCad layout extracted by tools/pcb_extract.py.
-// The EC200U footprint is provisional, so its pad pattern is a placeholder.
+// The EC200U pad pattern is the footprint drawn from Quectel's HW Design V1.0 figures.
 import { readFileSync } from "node:fs";
 import { boardModel } from "../board-kit.mjs";
 

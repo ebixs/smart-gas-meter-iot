@@ -14,7 +14,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..", "..");
 const SHEETS = [
   { id: "carrier", sch: join(ROOT, "hardware/kicad/smart_gas_meter_iot.kicad_sch"), notes: carrierNotes, en: "Carrier board v0.2", fa: "بُرد حامل نسخهٔ ۰٫۲", rev: "v0.2-rc1 · schematic freeze candidate", revFa: "نسخهٔ 0.2-rc1 · نامزد انجماد شماتیک" },
-  { id: "modem", sch: join(ROOT, "hardware/kicad-modem/sgm_modem.kicad_sch"), notes: modemNotes, en: "Modem board v0.1", fa: "بُرد مودم نسخهٔ ۰٫۱", rev: "v0.1-draft · EC200U footprint provisional", revFa: "نسخهٔ 0.1-draft · ردپای EC200U موقت" },
+  { id: "modem", sch: join(ROOT, "hardware/kicad-modem/sgm_modem.kicad_sch"), notes: modemNotes, en: "Modem board v0.1", fa: "بُرد مودم نسخهٔ ۰٫۱", rev: "v0.1-draft · EC200U footprint from HW Design V1.0", revFa: "نسخهٔ 0.1-draft · ردپای EC200U از راهنمای V1.0" },
 ];
 
 // KiCad SVG → compact markup: 2-decimal coordinates, no title/desc/doctype, empty groups dropped

@@ -11,10 +11,9 @@ defined here; ``tools/generate_schematic.py`` writes the schematic and
 ``check_netlist_matches_design.py`` checks the KiCad netlist back against this table.
 
 Status: engineering draft, bench-only. The EC200U symbol pin numbers follow the Quectel
-EC200U Series Hardware Design V1.0 pin table, but the FOOTPRINT IS PROVISIONAL: pad
-geometry and pad-number positions were built from the partial dimensions in that
-document and must be replaced by Quectel's "EC200U Series Footprint & Part" file
-before any layout review or fabrication. Nothing here authorises connection to a live
+EC200U Series Hardware Design V1.0 pin table; the footprint is drawn from that guide's
+recommended-footprint and pin-assignment figures (Quectel's own CAD file could not be
+obtained) and must be compared with it, if it becomes available, before fabrication. Nothing here authorises connection to a live
 gas meter, gas line, valve, mains or field wiring.
 """
 from __future__ import annotations
@@ -65,7 +64,7 @@ PARTS: list[Part] = [
          "Datasheet asks for >=4.7 V reverse stand-off, high peak pulse power; select before freeze"),
 
     # ------------------------------------------------------------------ 2. EC200U module
-    Part("U1", "EC200U", "EC200U-EU (LTE Cat 1)", "Quectel_EC200U_PROVISIONAL", (254.0, 139.7),
+    Part("U1", "EC200U", "EC200U-EU (LTE Cat 1)", "Quectel_EC200U_LCC-LGA-144", (254.0, 139.7),
          {"57": "MODEM_VIN", "58": "MODEM_VIN", "59": "MODEM_VIN", "60": "MODEM_VIN",
           "21": "PWRKEY_N", "20": "RESET_N",
           "68": "M_RXD", "67": "M_TXD", "61": "M_STATUS", "6": "NET_STATUS", "5": NC,
@@ -74,7 +73,7 @@ PARTS: list[Part] = [
           "13": NC, "10": "GND", "49": "RF_MAIN",
           "71": "USB_VBUS", "69": "USB_DP", "70": "USB_DM",
           **{pin: "GND" for pin in EC200U_GND}},
-         "module", "Pin numbers per Quectel EC200U HW Design V1.0 table; footprint PROVISIONAL",
+         "module", "Pins and footprint per Quectel EC200U Series Hardware Design V1.0",
          mpn="Quectel EC200U-EU (candidate)"),
     Part("C9", "C", "2.2uF", "C_0402_1005Metric", (200.66, 210.82), {"1": "VDD_EXT", "2": "GND"}, "module",
          "VDD_EXT (1.8 V, 50 mA max) decoupling, per datasheet"),
@@ -191,7 +190,7 @@ TITLE = "Smart Gas Meter IoT - cellular modem daughterboard v0.1 (EC200U)"
 REVISION = "0.1-draft"
 COMMENTS = (
     "ENGINEERING DRAFT - NOT FABRICATION READY. Generated from design_modem_v01.py.",
-    "EC200U FOOTPRINT IS PROVISIONAL: replace with the Quectel footprint file before layout review.",
+    "EC200U footprint drawn from HW Design V1.0 Fig. 39/40 + pin map Fig. 2 (not Quectel CAD file).",
     "Bench-only: MODEM_VIN 3.8 V from a current-limited supply. Never on a live gas meter or gas line.",
     "Mates carrier v0.2 J6 (1x08). 3.3 V logic at the header, 1.8 V at the module.",
 )

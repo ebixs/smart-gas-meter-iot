@@ -77,10 +77,10 @@ class LayoutTests(unittest.TestCase):
 
 @unittest.skipUnless(PCB.exists(), "board not built")
 class BoardFileTests(unittest.TestCase):
-    def test_footprint_marked_provisional(self):
+    def test_board_uses_the_handbook_footprint(self):
         text = PCB.read_text(encoding="utf-8")
-        self.assertIn("Quectel_EC200U_PROVISIONAL", text)
-        self.assertIn("FOOTPRINT PROVISIONAL", text)
+        self.assertIn("Quectel_EC200U_LCC-LGA-144", text)
+        self.assertNotIn("PROVISIONAL", text)
 
     def test_four_copper_layers(self):
         text = PCB.read_text(encoding="utf-8")

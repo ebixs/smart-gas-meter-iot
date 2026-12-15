@@ -54,7 +54,7 @@ export const ITEMS = [
   B("ec200u", "modem", ["block.modem.ec200u"],
     { name: "EC200U-EU module", does: "LTE Cat 1 radio that sends the readings and the SMS fallback, with its network LED." },
     { name: "ماژول EC200U-EU", does: "رادیوی LTE گربهٔ ۱ که خوانش‌ها و پیامک پشتیبان را می‌فرستد، همراه با چراغ شبکه." },
-    [{ en: "Footprint provisional on the v0.1 board", fa: "ردپا در بُرد ۰٫۱ موقت است" }], 1),
+    [{ en: "Footprint drawn from the hardware design guide", fa: "ردپا از روی راهنمای طراحی سخت‌افزار" }], 1),
   B("vbat", "modem", ["block.modem.vbat", "block.modem.bench", "link.modem.vbat", "link.modem.bench"],
     { name: "VBAT supply and reservoir", does: "A separate current-limited 3.8 V bench supply (carrier J7) feeds the module through a VBAT plane and two 100 µF tantalum capacitors that carry the 2 A transmit bursts. It is never taken from the 3.3 V rail." },
     { name: "تغذیه و مخزن VBAT", does: "یک منبع جدای ۳٫۸ ولت با محدودیت جریان (J7 روی بُرد حامل) ماژول را از طریق صفحهٔ VBAT و دو خازن تانتالیوم ۱۰۰ میکروفاراد تغذیه می‌کند که جریان‌های ۲ آمپری ارسال را می‌دهند. هرگز از ریل ۳٫۳ ولت گرفته نمی‌شود." }, [], 1),

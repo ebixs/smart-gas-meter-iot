@@ -43,7 +43,7 @@
 | **Firmware** | ESP32-S3: debounced reed input, power-safe counter, Jalali self-reading, LTE + SMS fallback | [`firmware/`](firmware/README.md) |
 | **Analytics & billing** | Fleet simulator, forecasts (WAPE 9.5 %), six fault detectors, bilingual PDF invoices | [`analytics/`](analytics/) · [report](docs/analytics/REPORT.md) |
 | **Hardware** | KiCad 9 schematic, routed 4-layer PCB, BOM, v0.3 power/modem decisions | [`hardware/kicad`](hardware/kicad/) · [decisions](docs/hardware-decisions.md) · [system BOM](hardware/BOM-system.md) |
-| **Modem board** | EC200U-EU daughterboard in KiCad: ERC/DRC clean, every fitted part has an MPN; module footprint still provisional | [`hardware/kicad-modem`](hardware/kicad-modem/README.md) · [BOM](hardware/kicad-modem/exports/BOM-modem-v0.1.md) |
+| **Modem board** | EC200U-EU daughterboard in KiCad: ERC/DRC clean, every fitted part has an MPN; module footprint drawn from Quectel's hardware guide and checked | [`hardware/kicad-modem`](hardware/kicad-modem/README.md) · [BOM](hardware/kicad-modem/exports/BOM-modem-v0.1.md) |
 | **Exploded boards** | 3D exploded views of the carrier, the modem board and the block diagram, bilingual notes | [`hardware/visualization/boards`](hardware/visualization/boards/README.md) · [carrier](https://ebixs.github.io/smart-gas-meter-iot/boards/carrier.html) · [modem](https://ebixs.github.io/smart-gas-meter-iot/boards/modem.html) |
 | **Schematic explorer** | Both schematics, net-by-net, with a block view and search | [`hardware/visualization/schematic`](hardware/visualization/schematic/README.md) · [live](https://ebixs.github.io/smart-gas-meter-iot/schematic/) |
 | **Telemetry API** | FastAPI with a revocable key per meter, SQLite or PostgreSQL, versioned migrations | [`backend/`](backend/app.py) · [docs](docs/api-development.md) |
@@ -103,7 +103,8 @@ The project is being developed as a practical engineering portfolio: from circui
 - [x] Add firmware (host-tested in CI), fleet analytics and draft billing ([`firmware/`](firmware/README.md), [`analytics/`](analytics/)).
 - [x] Add per-device keys (issue, rotate, revoke; a key can only upload its own meter's readings) and a PostgreSQL path with versioned migrations, tested in CI ([API docs](docs/api-development.md)).
 - [x] Design the EC200U-EU modem daughterboard in KiCad (ERC/DRC clean) with exploded 3D pages and a schematic explorer.
-- [ ] Replace the modem's provisional EC200U footprint with Quectel's official file, then re-place and re-route.
+- [x] Replace the modem's placeholder EC200U footprint with one drawn from Quectel's hardware guide (pin map cross-checked), then re-place and re-route ([how](hardware/kicad-modem/FOOTPRINT_EC200U.md)).
+- [ ] Compare the EC200U footprint with Quectel's own CAD file or a real module on a 1:1 print.
 - [ ] Production server hardening: TLS, rate limits, backups, protected key storage on the device.
 - [ ] Run recorded low-voltage bench tests and later region-specific radio validation.
 - [ ] Complete qualified safety, metrology, EMC, radio, cybersecurity and regulatory reviews.
@@ -130,7 +131,7 @@ The project is being developed as a practical engineering portfolio: from circui
 
 ### وضعیت واقعی پروژه
 
-مستندات معماری، نیازمندی‌ها، رابط مودم، نگاشت اولیه پایه‌ها و برنامه آمادگی ساخت در مخزن قرار گرفته‌اند. شماتیک بومی KiCad نسخه v0.2 به‌صورت کنترل‌شده از نو ساخته شده و ERC آن بدون خطاست. PCB چهارلایه هم از روی همین شماتیک مسیرکشی شده و DRC آن بدون خطا و کاملاً منطبق با شماتیک است. با این حال **فایل‌های ساخت فقط برای بازبینی هستند** و پیش از سفارش، مسیر USB، چیدمان تغذیه و بررسی مهندس دوم باید تکمیل شود؛ برد مودم EC200U-EU هم در KiCad طراحی شده، ولی فوت‌پرینت ماژول آن هنوز موقت است. سرور اکنون برای هر کنتور کلید جدا دارد و با PostgreSQL هم کار می‌کند. بنابراین پروژه هنوز آماده سفارش PCB یا مونتاژ نیست.
+مستندات معماری، نیازمندی‌ها، رابط مودم، نگاشت اولیه پایه‌ها و برنامه آمادگی ساخت در مخزن قرار گرفته‌اند. شماتیک بومی KiCad نسخه v0.2 به‌صورت کنترل‌شده از نو ساخته شده و ERC آن بدون خطاست. PCB چهارلایه هم از روی همین شماتیک مسیرکشی شده و DRC آن بدون خطا و کاملاً منطبق با شماتیک است. با این حال **فایل‌های ساخت فقط برای بازبینی هستند** و پیش از سفارش، مسیر USB، چیدمان تغذیه و بررسی مهندس دوم باید تکمیل شود؛ برد مودم EC200U-EU هم در KiCad طراحی شده و فوت‌پرینت ماژول آن اکنون از روی راهنمای سخت‌افزار Quectel ساخته و بررسی شده است (هنوز با فایل CAD خود Quectel مقایسه نشده). سرور اکنون برای هر کنتور کلید جدا دارد و با PostgreSQL هم کار می‌کند. بنابراین پروژه هنوز آماده سفارش PCB یا مونتاژ نیست.
 
 ### نقشه راه
 
@@ -148,7 +149,8 @@ The project is being developed as a practical engineering portfolio: from circui
 - [x] استخراج نمای سه‌بعدی از مدل واقعی PCB.
 - [x] تکمیل BOM هر دو برد با MPN، کد LCSC و قطعات جایگزین؛ دو مورد باقی‌مانده: TVS ورودی VBAT مودم و اندازه‌ی جای سیم‌کارت.
 - [x] طراحی برد مودم EC200U-EU در KiCad (ERC و DRC بدون خطا) با نمای سه‌بعدی انفجاری و مرورگر شماتیک.
-- [ ] جایگزینی فوت‌پرینت موقت EC200U با فایل رسمی Quectel و چیدمان و مسیرکشی دوباره.
+- [x] ساخت فوت‌پرینت EC200U از روی راهنمای سخت‌افزار Quectel (با بررسی نقشه‌ی پایه‌ها) و چیدمان و مسیرکشی دوباره‌ی برد مودم.
+- [ ] مقایسه‌ی فوت‌پرینت با فایل CAD خود Quectel یا با یک ماژول واقعی روی چاپ ۱:۱.
 - [x] تولید Gerber، فایل سوراخ‌کاری و فایل‌های مونتاژ برای بازبینی (هنوز برای سفارش ساخت تأیید نشده).
 - [ ] اجرای آزمون‌های ثبت‌شده با مدار کم‌ولتاژ.
 - [ ] ارزیابی تخصصی ایمنی، اندازه‌گیری، رادیویی، EMC و مقررات پیش از استفاده عملیاتی.
@@ -162,7 +164,7 @@ The project is being developed as a practical engineering portfolio: from circui
 
 Smart Gas Meter IoT is a modular engineering prototype for simulated pulse acquisition, cellular telemetry, data analysis and draft billing. The repository documents the intended design and separates documented proposals from implemented and verified hardware.
 
-The current baseline proposes an ESP32-S3 controller, a modular cellular interface and a larger test-friendly PCB. A FastAPI service (SQLite or PostgreSQL) and local dashboard accept/view synthetic telemetry, give each meter its own revocable key that can only upload that meter's readings, keep reads behind an operator token, and reject conflicting duplicate sequences. It is not yet production-secure (no TLS, rate limiting or protected key storage on the device). An EC200U-EU modem daughterboard is drawn in KiCad and passes ERC/DRC, but its module footprint is provisional. A rebuilt native KiCad schematic (freeze candidate v0.2-rc1, exact parts selected) passes KiCad 9 ERC with no violations, but awaits second-engineer sign-off; a routed 4-layer PCB passes DRC with schematic parity and has CAD-derived 3D renders; Gerbers exist as review artefacts only, pending USB-pair tuning, power-layout/DFM review and sign-off. Only isolated low-voltage laboratory tests using synthetic pulses are in scope at this stage.
+The current baseline proposes an ESP32-S3 controller, a modular cellular interface and a larger test-friendly PCB. A FastAPI service (SQLite or PostgreSQL) and local dashboard accept/view synthetic telemetry, give each meter its own revocable key that can only upload that meter's readings, keep reads behind an operator token, and reject conflicting duplicate sequences. It is not yet production-secure (no TLS, rate limiting or protected key storage on the device). An EC200U-EU modem daughterboard is drawn in KiCad and passes ERC/DRC, and its module footprint is now drawn from Quectel's hardware design guide. A rebuilt native KiCad schematic (freeze candidate v0.2-rc1, exact parts selected) passes KiCad 9 ERC with no violations, but awaits second-engineer sign-off; a routed 4-layer PCB passes DRC with schematic parity and has CAD-derived 3D renders; Gerbers exist as review artefacts only, pending USB-pair tuning, power-layout/DFM review and sign-off. Only isolated low-voltage laboratory tests using synthetic pulses are in scope at this stage.
 
 ---
 
