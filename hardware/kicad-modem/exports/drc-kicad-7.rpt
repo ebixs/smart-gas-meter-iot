@@ -1,21 +1,9 @@
 ** Drc report for /home/claude/smart-gas-meter-iot/hardware/kicad-modem/sgm_modem.kicad_pcb **
-** Created on 2026-12-14 20:42:11 **
+** Created on 2026-12-15 15:02:52 **
 
-** Found 2 DRC violations **
-[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
-    Rule: netclass 'Power'; Severity: error
-    @(147.4812 mm, 56.0505 mm): Via [GND] on F.Cu - B.Cu
-    @(145.1888 mm, 58.2481 mm): Track [/PWRKEY_N] on F.Cu, length 3.8872 mm
-[hole_clearance]: Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)
-    Rule: board setup constraints hole; Severity: error
-    @(145.1888 mm, 58.2481 mm): Track [/PWRKEY_N] on F.Cu, length 3.8872 mm
-    @(147.4812 mm, 56.0505 mm): Via [GND] on F.Cu - B.Cu
+** Found 0 DRC violations **
 
-** Found 1 unconnected pads **
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(100.4000 mm, 50.4000 mm): Zone [GND] on F.Cu
-    @(100.4000 mm, 50.4000 mm): Zone [GND] on F.Cu
+** Found 0 unconnected pads **
 
 ** Found 0 Footprint errors **
 
