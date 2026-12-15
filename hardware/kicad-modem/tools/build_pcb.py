@@ -6,7 +6,7 @@ schematic-parity DRC is exact), drops GND and MODEM_VIN SMD pads to their planes
 fan-out vias, adds the 4-layer pours, optionally autoroutes with Freerouting, refills zones
 and writes a DRC report. Runs on KiCad 7.0.11's pcbnew Python module (also KiCad 8/9).
 
-The EC200U footprint is PROVISIONAL, so the result is a layout study, not a release.
+The EC200U footprint is drawn from the Hardware Design V1.0 figures (FOOTPRINT_EC200U.md); the result is a draft for review, not a release.
 
 Usage: python3 hardware/kicad-modem/tools/build_pcb.py [--route] [--freerouting JAR] [--passes N]
 """
@@ -166,6 +166,10 @@ def build() -> pcbnew.BOARD:
             net = part.pins.get(pad.GetNumber())
             if net and net != design.NC:
                 pad.SetNet(nets[net])
+            # Through-hole GND pins tie to every GND pour solidly: a thermal on a crowded edge pin
+            # can end up with a single spoke (starved thermal). The pin also reaches the In1 plane.
+            if net == "GND" and pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                pad.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
         board.Add(fp)
         if side == "B":
             fp.Flip(fp.GetPosition(), False)
@@ -391,6 +395,18 @@ def prune_dangling(board: pcbnew.BOARD) -> int:
         removed += len(dead)
 
 
+def clear_of_other_nets(board: pcbnew.BOARD, pt: pcbnew.VECTOR2I, gnd) -> bool:
+    """True if a 0.5 mm via at pt keeps 0.25 mm from every non-GND track, via and pad on every layer."""
+    probe = pcbnew.SHAPE_CIRCLE(pt, MM(0.25))
+    items = [t for t in board.GetTracks() if t.GetNetCode() != gnd.GetNetCode()]
+    items += [p for fp in board.GetFootprints() for p in fp.Pads() if p.GetNetCode() != gnd.GetNetCode()]
+    for item in items:
+        for layer in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
+            if item.IsOnLayer(layer) and item.GetEffectiveShape(layer).Collide(probe, MM(0.25)):
+                return False
+    return True
+
+
 def tie_islands(board: pcbnew.BOARD) -> int:
     """Add a GND via inside any piece of an outer GND pour that has no via of its own."""
     gnd = board.FindNet("GND")
@@ -406,14 +422,14 @@ def tie_islands(board: pcbnew.BOARD) -> int:
             if any(piece.Contains(v.GetPosition()) for v in vias):
                 continue
             box = piece.BBox()
-            step = MM(0.5)
+            step = MM(0.25)
             done = False
             y = box.GetTop() + step
             while y < box.GetBottom() and not done:
                 x = box.GetLeft() + step
                 while x < box.GetRight() and not done:
                     pt = pcbnew.VECTOR2I(x, y)
-                    if piece.Contains(pt, -1, MM(0.45)):
+                    if piece.Contains(pt, -1, MM(0.5)) and clear_of_other_nets(board, pt, gnd):
                         v = pcbnew.PCB_VIA(board)
                         v.SetPosition(pt)
                         v.SetWidth(MM(0.5))

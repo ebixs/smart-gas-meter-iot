@@ -1,6 +1,6 @@
 # Hardware release readiness matrix
 
-**Current state (2026-12-11): native CAD exists and is ERC/DRC clean, but nothing is released for fabrication.** Both boards await second-engineer review; the modem board's module footprint is still provisional; no bench, radio or certification work has been done.
+**Current state (2026-12-11): native CAD exists and is ERC/DRC clean, but nothing is released for fabrication.** Both boards await second-engineer review; the modem board's module footprint is drawn from Quectel's hardware guide but not yet compared with Quectel's CAD file; no bench, radio or certification work has been done.
 
 | Deliverable | State | What is needed to call it complete |
 |---|---|---|
@@ -11,8 +11,8 @@
 | Power architecture | Provisional | Confirm external DC range, battery autonomy and environmental range |
 | Carrier schematic v0.2-rc1 | Native KiCad, ERC 0/0 (KiCad 9), netlist checked pin-by-pin | Second-engineer sign-off of the freeze |
 | Carrier PCB v0.2 | Routed 4-layer, DRC 0 violations / 0 unconnected / schematic parity | Hand-tune USB pair, power-layout and DFM review, sign-off |
-| Modem schematic + PCB v0.1 | Native KiCad, ERC pass, DRC 0/0 (KiCad 9 in CI) | **Replace the provisional EC200U footprint with Quectel's file**, re-place, re-route, review RF line against the real stack-up |
-| 3D assembled and exploded views | Exported from the checked PCBs ([boards pages](visualization/boards/)) | Re-export after the modem footprint change |
+| Modem schematic + PCB v0.1 | Native KiCad, ERC pass, DRC 0/0; EC200U footprint drawn from HW Design V1.0 Fig. 2/39/40, board re-placed and re-routed ([FOOTPRINT_EC200U.md](kicad-modem/FOOTPRINT_EC200U.md)) | Compare the footprint with Quectel's CAD file or a module on a 1:1 print; review RF line against the real stack-up |
+| 3D assembled and exploded views | Exported from the checked PCBs ([boards pages](visualization/boards/)) | Re-export after any layout change |
 | BOM | Every fitted part has an MPN + LCSC code on both boards ([system BOM](BOM-system.md)) | Confirm VBAT TVS and SIM-holder size; check stock and lifecycle on the day; owner approval before any order |
 | Gerbers and drill files | Review artefacts only (carrier) | Re-export after sign-off and inspect against the fabricator's rules |
 | Pick-and-place / assembly drawing | Review artefacts only | Verify rotations/origins with the assembler's preview |
@@ -35,8 +35,9 @@ Do not label the design manufacturing-ready until native CAD exists, ERC/DRC res
 
 ## What only the owner can do next (in order)
 
-1. **Send Quectel's `EC200U Series Footprint & Part` file** (or the KiCad zip from componentsearchengine.com). The modem
-   footprint is then replaced, the board re-placed and re-routed, and the 3D pages and PDF regenerated.
+1. **Check the EC200U footprint against reality**: Quectel's own *Footprint & Part* file if it can be obtained
+   (from a distributor or Quectel support), or a real module laid on a 1:1 print of the board. The footprint is drawn
+   from the hardware guide ([how](kicad-modem/FOOTPRINT_EC200U.md)).
 2. **Second-engineer review** of both schematics and both layouts, using the [system BOM](BOM-system.md), the DRC/ERC
    reports and the open items in [`kicad-modem/README.md`](kicad-modem/README.md).
 3. **Approve an order** (boards + assembly + the off-board items in the system BOM). Nothing is ordered without it.

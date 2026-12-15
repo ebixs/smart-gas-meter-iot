@@ -113,7 +113,7 @@ const sections = [];
 let pageNo = 1;
 const MODELS = [
   { name: "carrier", spin: -28, sub: "100 × 70 mm · 4 layers · KiCad v0.2-rc1", tagFa: "طرح واقعی KiCad · هر لایه جدا", tagEn: "Real KiCad layout · every layer apart" },
-  { name: "modem", spin: -28, sub: "75 × 50 mm · 4 layers · KiCad v0.1-draft · EC200U footprint provisional", tagFa: "طراحی تازه · ردپای EC200U موقت", tagEn: "New design · EC200U footprint provisional" },
+  { name: "modem", spin: -28, sub: "75 × 50 mm · 4 layers · KiCad v0.1-draft · EC200U footprint from HW Design V1.0", tagFa: "طراحی تازه · ردپای EC200U از راهنمای سخت‌افزار", tagEn: "New design · EC200U footprint from the HW guide" },
   { name: "blocks", spin: 0, sub: "Carrier v0.2 + modem v0.1 · three voltage domains", tagFa: "جدا شده بر اساس حوزهٔ ولتاژ", tagEn: "Exploded by voltage domain" },
 ];
 for (const m of MODELS) {
@@ -144,7 +144,7 @@ for (const m of MODELS) {
 const schIndex = readFileSync(join(HERE, "..", "schematic", "index.html"), "utf8");
 const schCss = schIndex.slice(schIndex.indexOf("<style>") + 7, schIndex.indexOf("</style>"));
 const sheetSvgs = [...schIndex.matchAll(/<svg class="sheet" data-for="(\w+)"[^>]*>([\s\S]*?)<g class="hl-part">/g)].map((m) => ({ id: m[1], paper: m[2] }));
-const SCH = { carrier: ["شماتیک بُرد حامل نسخهٔ ۰٫۲", "Carrier board v0.2 — schematic", "KiCad 7 file · ERC-clean in CI with KiCad 9"], modem: ["شماتیک بُرد مودم نسخهٔ ۰٫۱", "Modem board v0.1 — schematic", "KiCad 7 file · EC200U footprint provisional"] };
+const SCH = { carrier: ["شماتیک بُرد حامل نسخهٔ ۰٫۲", "Carrier board v0.2 — schematic", "KiCad 7 file · ERC-clean in CI with KiCad 9"], modem: ["شماتیک بُرد مودم نسخهٔ ۰٫۱", "Modem board v0.1 — schematic", "KiCad 7 file · EC200U footprint from HW Design V1.0"] };
 const schPages = sheetSvgs.map((s) => `<div class="sheet">${head(SCH[s.id][0], SCH[s.id][1], SCH[s.id][2], "شماتیک واقعی KiCad", "Real KiCad schematic")}<div class="sch"><svg viewBox="0 0 420 297">${s.paper}</svg></div>${foot(pageNo++)}</div>`);
 sections.push({ name: "schematics", html: `<!doctype html><html lang="fa"><head><meta charset="utf-8"><style>${schCss}\n${CSS}\nbody{height:auto;overflow:visible}</style></head><body>${schPages.join("")}</body></html>` });
 

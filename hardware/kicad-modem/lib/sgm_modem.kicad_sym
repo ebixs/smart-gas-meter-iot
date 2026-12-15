@@ -377,7 +377,7 @@
 (symbol "EC200U" (in_bom yes) (on_board yes)
     (property "Reference" "U" (at -17.78 29.21 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "EC200U" (at 2.54 29.21 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "SGMM:Quectel_EC200U_PROVISIONAL" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "SGMM:Quectel_EC200U_LCC-LGA-144" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "Quectel EC200U Series Hardware Design V1.0" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_description" "Quectel EC200U LTE Cat 1 module (subset of pins used by this board)" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "EC200U_0_1"
