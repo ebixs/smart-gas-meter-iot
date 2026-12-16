@@ -256,10 +256,10 @@ for (const [i, [x, y]] of [[38.6, 1], [64.4, 1], [38.6, 21.6], [64.4, 21.6]].ent
 dbox("device.tamper", spin, { x: 80, y: -3, w: 6, d: 5, r: 0.6 }, FLOOR_TOP, 68, { tone: "mid", material: "gunmetal" });
 dcylZ("device.tamper.plunger", spin, 83, -0.5, 1.2, 68, WALL_TOP, { tone: "hi", material: "steel" });
 
-// modem daughterboard (common footprint: BG95-M3 or EC200U-EU), its antenna connector
+// modem daughterboard (Quectel EC200U-EU; another modem means another board), its antenna connector
 dbox("modem.pcb", g.modem, { x: 37, y: -0.6, w: 29, d: 33, r: 1.2 }, 80, 81.6, { tone: "hi", crease: "lo", steps: 2 });
 const mod = dbox("modem.module", g.modem, { x: 40, y: 1, w: 22, d: 18, r: 0.6 }, 81.6, 84.2, { tone: "hi", material: "chrome", bevel: 0.3 });
-dTop(mod, 51, 13, 84.2, text("BG95 / EC200U", 2.2, { tone: "lo", weight: 700 }) + `<g transform="translate(0 3)">${text("LTE-M · Cat-1", 1.8, { tone: "faint", weight: 600 })}</g>`);
+dTop(mod, 51, 13, 84.2, text("EC200U-EU", 2.2, { tone: "lo", weight: 700 }) + `<g transform="translate(0 3)">${text("LTE Cat 1", 1.8, { tone: "faint", weight: 600 })}</g>`);
 dcylZ("modem.ufl", g.modem, 62.6, 22, 1.1, 81.6, 82.8, { tone: "hi", material: "brass" });
 dbox("modem.sim", g.modem, { x: 42, y: 21.6, w: 12, d: 9.6, r: 0.6 }, 81.6, 83.2, { tone: "hi", material: "chrome", bevel: 0.2 });
 

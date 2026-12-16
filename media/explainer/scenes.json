@@ -11,10 +11,10 @@
     },
     {
       "id": "s02", "name": "مسئله",
-      "visual": "A calendar strip with a gap between two readings; a city map of 27 million dots; a price tag of 4 billion dollars.",
-      "onScreen": ["۲۷ میلیون مشترک", "برآورد هوشمندسازی: حدود ۴ میلیارد دلار"],
-      "source": ["mehr-1403-05-13", "irib-1405-04-08"],
-      "text": "یعنی شرکت گاز مصرفِ واقعی را فقط در فاصلهٔ بین دو قرائت می‌بیند. نشتی یا دست‌کاری دیر پیدا می‌شود و در اوجِ سرما، تصویرِ لحظه‌ای از مصرف در دست نیست. عوض کردنِ کنتورِ بیست و هفت میلیون مشترک هم کار کوچکی نیست؛ برآوردِ هزینهٔ هوشمندسازی، حدود چهار میلیارد دلار اعلام شده است."
+      "visual": "A calendar strip with a gap between two readings; a grid of dots for about 30 million subscribers; a price tag of 4 billion dollars for 27 million.",
+      "onScreen": ["حدود ۳۰ میلیون مشترک گاز (هر کنتور، گاهی چند واحد)", "برآورد هوشمندسازی ۲۷ میلیون مشترک: حدود ۴ میلیارد دلار"],
+      "source": ["mehr-1403-05-13", "mehr-1404-11-19", "irib-1405-04-08"],
+      "text": "یعنی شرکت گاز مصرفِ واقعی را فقط در فاصلهٔ بین دو قرائت می‌بیند. نشتی یا دست‌کاری دیر پیدا می‌شود و در اوجِ سرما، تصویرِ لحظه‌ای از مصرف در دست نیست. ایران حدود سی میلیون مشترکِ گاز دارد؛ عددی کمتر از تعدادِ خانه‌ها، چون در آپارتمان‌ها چند واحد یک کنتورِ مشترک دارند. تعویضِ همهٔ این کنتورها کار کوچکی نیست؛ شرکت مهندسی و توسعهٔ گاز، هزینهٔ هوشمندسازیِ بیست و هفت میلیون مشترک را حدود چهار میلیارد دلار برآورد کرده بود."
     },
     {
       "id": "s03", "name": "ایده",
@@ -35,14 +35,14 @@
       "visual": "Close-up of the last red drum and its magnet; the reed blades close; one pulse travels down the cable; '1 turn = 1 pulse = 0.01 m³'.",
       "onScreen": ["۱ دور = ۱ پالس = ۰٫۰۱ مترمکعب", "حذف لرزش: ۳۰ میلی‌ثانیه"],
       "source": ["repo-firmware"],
-      "text": "حالا مهم‌ترین قطعه: آخرین غلتکِ قرمز. هر دورِ کاملِ آن یعنی ده لیتر گاز. در این غلتک یک آهنربای کوچک هست. پالسرِ رید زیرِ شمارنده نصب می‌شود و هر بار که آهنربا از کنارش رد می‌شود، کنتاکت بسته می‌شود؛ یک پالس، بدون هیچ تماسی با گاز. فِرم‌ور فقط بسته‌شدنی را می‌شمارد که دست‌کم سی میلی‌ثانیه طول بکشد، تا لرزشِ کنتاکت دو بار شمرده نشود."
+      "text": "حالا مهم‌ترین قطعه: آخرین غلتکِ قرمز. هر دورِ کاملِ آن یعنی ده لیتر گاز. در این غلتک یک آهنربای کوچک هست. پالسرِ رید زیرِ شمارنده نصب می‌شود و هر بار که آهنربا از کنارش رد می‌شود، کنتاکت بسته می‌شود؛ یک پالس، بدون هیچ تماسی با گاز. نرم‌افزارِ دستگاه فقط بسته‌شدنی را می‌شمارد که دست‌کم سی میلی‌ثانیه طول بکشد، تا لرزشِ کنتاکت دو بار شمرده نشود."
     },
     {
       "id": "s06", "name": "درون دستگاه",
-      "visual": "The enclosure opens: lid, modem board, main board, battery; ESP32-S3, the two flash slots, the modem and the battery are highlighted in turn.",
-      "onScreen": ["ESP32-S3", "دو نسخه در حافظهٔ فلش + CRC-32", "BG95-M3 یا EC200U-EU", "باتری Li-SOCl₂ (پیشنهاد نسخهٔ ۰٫۳)"],
-      "source": ["repo-firmware", "repo-hardware-decisions"],
-      "text": "سیمِ پالس به بُردِ اصلی می‌رسد. مغزِ دستگاه یک ماژولِ ESP32-S3 است. عدد را دو بار و با کدِ کنترلیِ CRC در حافظهٔ فلش ذخیره می‌کند، تا با قطعِ برق یا ریست، شمارش از دست نرود. یک بُردِ مودمِ جداشدنی، با جای مشترک برای دو مودمِ Quectel، دستگاه را به شبکهٔ موبایل وصل می‌کند. چون جعبهٔ کنتور معمولاً پریز ندارد، برای نسخهٔ بعد باتریِ لیتیوم تیونیل‌کلرید پیشنهاد شده؛ بودجهٔ انرژیِ ما عمرِ آن را بیش از ده سال تخمین می‌زند، که هنوز باید اندازه‌گیری شود."
+      "visual": "The enclosure opens: lid, modem board, main board, battery; ESP32-S3, the two flash slots, the EC200U modem board and the battery are highlighted in turn; a 'design complete' chip for both boards.",
+      "onScreen": ["ESP32-S3", "دو نسخه در حافظهٔ فلش + CRC-32", "بُرد مودم EC200U-EU، جداشدنی", "طراحی هر دو بُرد کامل؛ بدون خطای DRC", "باتری Li-SOCl₂ (پیشنهاد نسخهٔ ۰٫۳)"],
+      "source": ["repo-firmware", "repo-hardware-decisions", "repo-modem-board"],
+      "text": "سیمِ پالس به بُردِ اصلی می‌رسد. مغزِ دستگاه یک ماژولِ ESP32-S3 است. عدد را دو بار و با کدِ کنترلیِ CRC در حافظهٔ فلش ذخیره می‌کند، تا با قطعِ برق یا ریست، شمارش از دست نرود. یک بُردِ مودمِ جداشدنی، با ماژولِ EC200U شرکتِ Quectel، دستگاه را به شبکهٔ موبایل وصل می‌کند؛ اگر روزی فناوریِ دیگری لازم شد، فقط همین بُرد عوض می‌شود. نقشهٔ هر دو بُرد کامل شده و بازبینیِ قواعدِ طراحی را بدون خطا گذرانده است. چون جعبهٔ کنتور معمولاً پریز ندارد، برای نسخهٔ بعد باتریِ لیتیوم تیونیل‌کلرید پیشنهاد شده؛ بودجهٔ انرژیِ ما عمرِ آن را بیش از ده سال تخمین می‌زند، که هنوز باید اندازه‌گیری شود."
     },
     {
       "id": "s07", "name": "خوداظهاری فصلی",
@@ -74,10 +74,10 @@
     },
     {
       "id": "s11", "name": "صداقت و گام بعد",
-      "visual": "The bench label fills the frame: bench prototype · synthetic pulses · illustrative tariff · never on live gas. Then the next-steps checklist.",
+      "visual": "The bench label fills the frame: bench prototype · synthetic pulses · illustrative tariff · never on live gas. Then the next-steps checklist: build five prototypes, field test with the gas company's permit, safety and metrology certificates.",
       "onScreen": ["نمونهٔ آزمایشگاهی", "پالس شبیه‌سازی‌شده", "تعرفهٔ نمایشی", "هرگز روی گازِ واقعی"],
       "source": [],
-      "text": "این پروژه امروز یک نمونهٔ آزمایشگاهی است: پالس‌ها شبیه‌سازی‌شده‌اند، تعرفه نمایشی است و دستگاه هرگز نباید به کنتور یا لولهٔ گازِ واقعی وصل شود. گام‌های بعدی، آزمونِ میدانی با اپراتور، گواهی‌های ایمنی و اندازه‌شناسی، و طراحیِ محفظهٔ نهایی است."
+      "text": "این پروژه امروز یک نمونهٔ آزمایشگاهی است: طراحیِ هر دو بُرد کامل است ولی هنوز ساخته نشده‌اند، پالس‌ها شبیه‌سازی‌شده‌اند، تعرفه نمایشی است و دستگاه هرگز نباید به کنتور یا لولهٔ گازِ واقعی وصل شود. گامِ بعد، ساختِ پنج نمونه با حضورِ مهندسانِ طراح است؛ و پس از آن، آزمونِ میدانی با مجوزِ شرکت گاز و گرفتنِ گواهی‌های ایمنی و اندازه‌شناسی."
     },
     {
       "id": "s12", "name": "پایان",
@@ -94,6 +94,8 @@
     "tehrantimes-2022": { "title": "26m smart gas meters to be installed across Iran in 4 years — Tehran Times, 27 June 2022 (Majid Chegeni, NIGC)", "url": "https://www.tehrantimes.com/news/474097/26m-smart-gas-meters-to-be-installed-across-Iran-in-4-years" },
     "repo-firmware": { "title": "firmware/README.md — debounce, A/B flash slots with CRC-32, period_close, SMS fallback", "url": "https://github.com/ebixs/smart-gas-meter-iot/blob/main/firmware/README.md" },
     "repo-hardware-decisions": { "title": "docs/hardware-decisions.md — battery, modem, power budget", "url": "https://github.com/ebixs/smart-gas-meter-iot/blob/main/docs/hardware-decisions.md" },
-    "repo-analytics": { "title": "docs/analytics/REPORT.md — 240 simulated households, forecasts, anomalies, invoices", "url": "https://github.com/ebixs/smart-gas-meter-iot/blob/main/docs/analytics/REPORT.md" }
+    "repo-analytics": { "title": "docs/analytics/REPORT.md — 240 simulated households, forecasts, anomalies, invoices", "url": "https://github.com/ebixs/smart-gas-meter-iot/blob/main/docs/analytics/REPORT.md" },
+    "mehr-1404-11-19": { "title": "۱۱ درصد از گاز کشور را پایتخت‌نشینان مصرف می‌کنند — خبرگزاری مهر، ۱۹ بهمن ۱۴۰۴ (تهران: ۴٫۱ میلیون مشترک، ۱۳ درصد مشترکان کشور)", "url": "https://www.mehrnews.com/news/6743098" },
+    "repo-modem-board": { "title": "hardware/kicad-modem — EC200U-EU modem board, ERC/DRC clean", "url": "https://github.com/ebixs/smart-gas-meter-iot/blob/main/hardware/kicad-modem/README.md" }
   }
 }

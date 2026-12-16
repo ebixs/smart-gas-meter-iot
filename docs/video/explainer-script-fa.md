@@ -23,15 +23,15 @@
 
 *منبع:* [مصرف ۶۶۰ میلیون مترمکعبی گاز در بخش خانگی و تجاری — خبرگزاری مهر، ۳۰ آذر ۱۴۰۴ (سعید توکلی، مدیرعامل شرکت ملی گاز)](https://www.mehrnews.com/news/6697446)
 
-### صحنهٔ ۲ — مسئله  (`s02` · حدود ۲۵ ثانیه)
+### صحنهٔ ۲ — مسئله  (`s02` · حدود ۳۷ ثانیه)
 
-> یعنی شرکت گاز مصرفِ واقعی را فقط در فاصلهٔ بین دو قرائت می‌بیند. نشتی یا دست‌کاری دیر پیدا می‌شود و در اوجِ سرما، تصویرِ لحظه‌ای از مصرف در دست نیست. عوض کردنِ کنتورِ بیست و هفت میلیون مشترک هم کار کوچکی نیست؛ برآوردِ هزینهٔ هوشمندسازی، حدود چهار میلیارد دلار اعلام شده است.
+> یعنی شرکت گاز مصرفِ واقعی را فقط در فاصلهٔ بین دو قرائت می‌بیند. نشتی یا دست‌کاری دیر پیدا می‌شود و در اوجِ سرما، تصویرِ لحظه‌ای از مصرف در دست نیست. ایران حدود سی میلیون مشترکِ گاز دارد؛ عددی کمتر از تعدادِ خانه‌ها، چون در آپارتمان‌ها چند واحد یک کنتورِ مشترک دارند. تعویضِ همهٔ این کنتورها کار کوچکی نیست؛ شرکت مهندسی و توسعهٔ گاز، هزینهٔ هوشمندسازیِ بیست و هفت میلیون مشترک را حدود چهار میلیارد دلار برآورد کرده بود.
 
-*تصویر:* A calendar strip with a gap between two readings; a city map of 27 million dots; a price tag of 4 billion dollars.
+*تصویر:* A calendar strip with a gap between two readings; a grid of dots for about 30 million subscribers; a price tag of 4 billion dollars for 27 million.
 
-*روی صفحه:* ۲۷ میلیون مشترک · برآورد هوشمندسازی: حدود ۴ میلیارد دلار
+*روی صفحه:* حدود ۳۰ میلیون مشترک گاز (هر کنتور، گاهی چند واحد) · برآورد هوشمندسازی ۲۷ میلیون مشترک: حدود ۴ میلیارد دلار
 
-*منبع:* [گاز دزدی به اتمام می‌رسد — خبرگزاری مهر، ۱۳ مرداد ۱۴۰۳ (رضا نوشادی؛ ۲۷ میلیون مشترک، برآورد ۴ میلیارد دلار، پایلوت در ۷ استان)](https://www.mehrnews.com/news/6184688)، [توسعه کنتورهای هوشمند گاز و آغاز نصب در منازل — خبرگزاری صدا و سیما، ۸ تیر ۱۴۰۵ (مدیرعامل شرکت گاز استان تهران)](https://www.iribnews.ir/fa/news/5838846)
+*منبع:* [گاز دزدی به اتمام می‌رسد — خبرگزاری مهر، ۱۳ مرداد ۱۴۰۳ (رضا نوشادی؛ ۲۷ میلیون مشترک، برآورد ۴ میلیارد دلار، پایلوت در ۷ استان)](https://www.mehrnews.com/news/6184688)، [۱۱ درصد از گاز کشور را پایتخت‌نشینان مصرف می‌کنند — خبرگزاری مهر، ۱۹ بهمن ۱۴۰۴ (تهران: ۴٫۱ میلیون مشترک، ۱۳ درصد مشترکان کشور)](https://www.mehrnews.com/news/6743098)، [توسعه کنتورهای هوشمند گاز و آغاز نصب در منازل — خبرگزاری صدا و سیما، ۸ تیر ۱۴۰۵ (مدیرعامل شرکت گاز استان تهران)](https://www.iribnews.ir/fa/news/5838846)
 
 ### صحنهٔ ۳ — ایده  (`s03` · حدود ۲۸ ثانیه)
 
@@ -49,9 +49,9 @@
 
 *روی صفحه:* دیافراگم‌ها · سوپاپ‌های کشویی · میل‌لنگ · کوپلینگ مغناطیسی
 
-### صحنهٔ ۵ — از آهنربا تا پالس  (`s05` · حدود ۳۰ ثانیه)
+### صحنهٔ ۵ — از آهنربا تا پالس  (`s05` · حدود ۳۱ ثانیه)
 
-> حالا مهم‌ترین قطعه: آخرین غلتکِ قرمز. هر دورِ کاملِ آن یعنی ده لیتر گاز. در این غلتک یک آهنربای کوچک هست. پالسرِ رید زیرِ شمارنده نصب می‌شود و هر بار که آهنربا از کنارش رد می‌شود، کنتاکت بسته می‌شود؛ یک پالس، بدون هیچ تماسی با گاز. فِرم‌ور فقط بسته‌شدنی را می‌شمارد که دست‌کم سی میلی‌ثانیه طول بکشد، تا لرزشِ کنتاکت دو بار شمرده نشود.
+> حالا مهم‌ترین قطعه: آخرین غلتکِ قرمز. هر دورِ کاملِ آن یعنی ده لیتر گاز. در این غلتک یک آهنربای کوچک هست. پالسرِ رید زیرِ شمارنده نصب می‌شود و هر بار که آهنربا از کنارش رد می‌شود، کنتاکت بسته می‌شود؛ یک پالس، بدون هیچ تماسی با گاز. نرم‌افزارِ دستگاه فقط بسته‌شدنی را می‌شمارد که دست‌کم سی میلی‌ثانیه طول بکشد، تا لرزشِ کنتاکت دو بار شمرده نشود.
 
 *تصویر:* Close-up of the last red drum and its magnet; the reed blades close; one pulse travels down the cable; '1 turn = 1 pulse = 0.01 m³'.
 
@@ -59,15 +59,15 @@
 
 *منبع:* [firmware/README.md — debounce, A/B flash slots with CRC-32, period_close, SMS fallback](https://github.com/ebixs/smart-gas-meter-iot/blob/main/firmware/README.md)
 
-### صحنهٔ ۶ — درون دستگاه  (`s06` · حدود ۴۰ ثانیه)
+### صحنهٔ ۶ — درون دستگاه  (`s06` · حدود ۵۲ ثانیه)
 
-> سیمِ پالس به بُردِ اصلی می‌رسد. مغزِ دستگاه یک ماژولِ ESP32-S3 است. عدد را دو بار و با کدِ کنترلیِ CRC در حافظهٔ فلش ذخیره می‌کند، تا با قطعِ برق یا ریست، شمارش از دست نرود. یک بُردِ مودمِ جداشدنی، با جای مشترک برای دو مودمِ Quectel، دستگاه را به شبکهٔ موبایل وصل می‌کند. چون جعبهٔ کنتور معمولاً پریز ندارد، برای نسخهٔ بعد باتریِ لیتیوم تیونیل‌کلرید پیشنهاد شده؛ بودجهٔ انرژیِ ما عمرِ آن را بیش از ده سال تخمین می‌زند، که هنوز باید اندازه‌گیری شود.
+> سیمِ پالس به بُردِ اصلی می‌رسد. مغزِ دستگاه یک ماژولِ ESP32-S3 است. عدد را دو بار و با کدِ کنترلیِ CRC در حافظهٔ فلش ذخیره می‌کند، تا با قطعِ برق یا ریست، شمارش از دست نرود. یک بُردِ مودمِ جداشدنی، با ماژولِ EC200U شرکتِ Quectel، دستگاه را به شبکهٔ موبایل وصل می‌کند؛ اگر روزی فناوریِ دیگری لازم شد، فقط همین بُرد عوض می‌شود. نقشهٔ هر دو بُرد کامل شده و بازبینیِ قواعدِ طراحی را بدون خطا گذرانده است. چون جعبهٔ کنتور معمولاً پریز ندارد، برای نسخهٔ بعد باتریِ لیتیوم تیونیل‌کلرید پیشنهاد شده؛ بودجهٔ انرژیِ ما عمرِ آن را بیش از ده سال تخمین می‌زند، که هنوز باید اندازه‌گیری شود.
 
-*تصویر:* The enclosure opens: lid, modem board, main board, battery; ESP32-S3, the two flash slots, the modem and the battery are highlighted in turn.
+*تصویر:* The enclosure opens: lid, modem board, main board, battery; ESP32-S3, the two flash slots, the EC200U modem board and the battery are highlighted in turn; a 'design complete' chip for both boards.
 
-*روی صفحه:* ESP32-S3 · دو نسخه در حافظهٔ فلش + CRC-32 · BG95-M3 یا EC200U-EU · باتری Li-SOCl₂ (پیشنهاد نسخهٔ ۰٫۳)
+*روی صفحه:* ESP32-S3 · دو نسخه در حافظهٔ فلش + CRC-32 · بُرد مودم EC200U-EU، جداشدنی · طراحی هر دو بُرد کامل؛ بدون خطای DRC · باتری Li-SOCl₂ (پیشنهاد نسخهٔ ۰٫۳)
 
-*منبع:* [firmware/README.md — debounce, A/B flash slots with CRC-32, period_close, SMS fallback](https://github.com/ebixs/smart-gas-meter-iot/blob/main/firmware/README.md)، [docs/hardware-decisions.md — battery, modem, power budget](https://github.com/ebixs/smart-gas-meter-iot/blob/main/docs/hardware-decisions.md)
+*منبع:* [firmware/README.md — debounce, A/B flash slots with CRC-32, period_close, SMS fallback](https://github.com/ebixs/smart-gas-meter-iot/blob/main/firmware/README.md)، [docs/hardware-decisions.md — battery, modem, power budget](https://github.com/ebixs/smart-gas-meter-iot/blob/main/docs/hardware-decisions.md)، [hardware/kicad-modem — EC200U-EU modem board, ERC/DRC clean](https://github.com/ebixs/smart-gas-meter-iot/blob/main/hardware/kicad-modem/README.md)
 
 ### صحنهٔ ۷ — خوداظهاری فصلی  (`s07` · حدود ۲۹ ثانیه)
 
@@ -107,11 +107,11 @@
 
 *منبع:* [مصرف ۶۶۰ میلیون مترمکعبی گاز در بخش خانگی و تجاری — خبرگزاری مهر، ۳۰ آذر ۱۴۰۴ (سعید توکلی، مدیرعامل شرکت ملی گاز)](https://www.mehrnews.com/news/6697446)، [توسعه کنتورهای هوشمند گاز و آغاز نصب در منازل — خبرگزاری صدا و سیما، ۸ تیر ۱۴۰۵ (مدیرعامل شرکت گاز استان تهران)](https://www.iribnews.ir/fa/news/5838846)
 
-### صحنهٔ ۱۱ — صداقت و گام بعد  (`s11` · حدود ۱۹ ثانیه)
+### صحنهٔ ۱۱ — صداقت و گام بعد  (`s11` · حدود ۲۹ ثانیه)
 
-> این پروژه امروز یک نمونهٔ آزمایشگاهی است: پالس‌ها شبیه‌سازی‌شده‌اند، تعرفه نمایشی است و دستگاه هرگز نباید به کنتور یا لولهٔ گازِ واقعی وصل شود. گام‌های بعدی، آزمونِ میدانی با اپراتور، گواهی‌های ایمنی و اندازه‌شناسی، و طراحیِ محفظهٔ نهایی است.
+> این پروژه امروز یک نمونهٔ آزمایشگاهی است: طراحیِ هر دو بُرد کامل است ولی هنوز ساخته نشده‌اند، پالس‌ها شبیه‌سازی‌شده‌اند، تعرفه نمایشی است و دستگاه هرگز نباید به کنتور یا لولهٔ گازِ واقعی وصل شود. گامِ بعد، ساختِ پنج نمونه با حضورِ مهندسانِ طراح است؛ و پس از آن، آزمونِ میدانی با مجوزِ شرکت گاز و گرفتنِ گواهی‌های ایمنی و اندازه‌شناسی.
 
-*تصویر:* The bench label fills the frame: bench prototype · synthetic pulses · illustrative tariff · never on live gas. Then the next-steps checklist.
+*تصویر:* The bench label fills the frame: bench prototype · synthetic pulses · illustrative tariff · never on live gas. Then the next-steps checklist: build five prototypes, field test with the gas company's permit, safety and metrology certificates.
 
 *روی صفحه:* نمونهٔ آزمایشگاهی · پالس شبیه‌سازی‌شده · تعرفهٔ نمایشی · هرگز روی گازِ واقعی
 
@@ -123,7 +123,7 @@
 
 *روی صفحه:* کنتور هوشمند گاز · github.com/ebixs/smart-gas-meter-iot
 
-**مدت تقریبی کل:** ۵.۳ دقیقه
+**مدت تقریبی کل:** ۵.۹ دقیقه
 
 ## منابع
 
@@ -134,5 +134,7 @@
 - [firmware/README.md — debounce, A/B flash slots with CRC-32, period_close, SMS fallback](https://github.com/ebixs/smart-gas-meter-iot/blob/main/firmware/README.md)
 - [docs/hardware-decisions.md — battery, modem, power budget](https://github.com/ebixs/smart-gas-meter-iot/blob/main/docs/hardware-decisions.md)
 - [docs/analytics/REPORT.md — 240 simulated households, forecasts, anomalies, invoices](https://github.com/ebixs/smart-gas-meter-iot/blob/main/docs/analytics/REPORT.md)
+- [۱۱ درصد از گاز کشور را پایتخت‌نشینان مصرف می‌کنند — خبرگزاری مهر، ۱۹ بهمن ۱۴۰۴ (تهران: ۴٫۱ میلیون مشترک، ۱۳ درصد مشترکان کشور)](https://www.mehrnews.com/news/6743098)
+- [hardware/kicad-modem — EC200U-EU modem board, ERC/DRC clean](https://github.com/ebixs/smart-gas-meter-iot/blob/main/hardware/kicad-modem/README.md)
 
 > مزیت‌هایی که برای مردم و شرکت ملی گاز گفته شده «بالقوه» هستند؛ این نمونه هنوز در میدان آزمایش نشده است.

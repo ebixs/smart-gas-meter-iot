@@ -105,8 +105,8 @@ export const ITEMS = [
   {
     id: "reed", sec: "index", match: ["pulser.reed"], x: 0.3, spin: -30,
     en: { name: "Reed switch", does: "Two thin blades in a glass tube that close when the magnet is near. The firmware only counts a closure that lasts at least 30 ms, so contact bounce never counts twice." },
-    fa: { name: "کلید رید", does: "دو تیغهٔ نازک در لولهٔ شیشه‌ای که با نزدیک شدن آهنربا به هم می‌چسبند. فِرم‌ور فقط بسته‌شدنی را می‌شمارد که دست‌کم ۳۰ میلی‌ثانیه طول بکشد؛ پس لرزش کنتاکت دوبار شمرده نمی‌شود." },
-    facts: [{ en: "Debounced in firmware (30 ms)", fa: "حذف لرزش در فِرم‌ور (۳۰ میلی‌ثانیه)" }],
+    fa: { name: "کلید رید", does: "دو تیغهٔ نازک در لولهٔ شیشه‌ای که با نزدیک شدن آهنربا به هم می‌چسبند. نرم‌افزارِ دستگاه فقط بسته‌شدنی را می‌شمارد که دست‌کم ۳۰ میلی‌ثانیه طول بکشد؛ پس لرزش کنتاکت دوبار شمرده نمی‌شود." },
+    facts: [{ en: "Debounced in firmware (30 ms)", fa: "حذف لرزش در نرم‌افزارِ دستگاه (۳۰ میلی‌ثانیه)" }],
   },
   {
     id: "cable", sec: "index", match: ["pulser.cable"], x: 0.3, spin: -30,
@@ -147,8 +147,8 @@ export const ITEMS = [
   },
   {
     id: "modem", sec: "device", match: ["modem.pcb", "modem.module", "modem.ufl"], x: 0.6, spin: 40,
-    en: { name: "Modem board", does: "A plug-in board with one footprint for two Quectel modems: BG95-M3 (LTE-M, sleeps between sends) or EC200U-EU (Cat-1, switched off between sends). It uploads readings and sends the SMS fallback." },
-    fa: { name: "بُرد مودم", does: "بُردی جداشدنی با یک جای مشترک برای دو مودم Quectel: ‏BG95-M3 (شبکهٔ LTE-M، بین ارسال‌ها می‌خوابد) یا EC200U-EU (شبکهٔ Cat-1، بین ارسال‌ها خاموش می‌شود). خوانش‌ها را بارگذاری می‌کند و پیامک پشتیبان را می‌فرستد." },
+    en: { name: "Modem board", does: "A plug-in board for the Quectel EC200U-EU (LTE Cat 1, switched off between sends); its KiCad design is complete and passes ERC and DRC, not yet built. If another network technology is needed later (for example BG95-M3 for LTE-M), only this board changes. It uploads readings and sends the SMS fallback." },
+    fa: { name: "بُرد مودم", does: "بُردی جداشدنی برای ماژول EC200U‑EU شرکت Quectel (شبکهٔ LTE Cat 1، بین ارسال‌ها خاموش می‌شود)؛ طراحی آن در KiCad کامل است و بدون خطای ERC و DRC، ولی هنوز ساخته نشده. اگر بعداً فناوری دیگری لازم شد (مثلاً BG95‑M3 برای LTE‑M)، فقط همین بُرد عوض می‌شود. خوانش‌ها را بارگذاری می‌کند و پیامک پشتیبان را می‌فرستد." },
     facts: [{ en: "UART AT commands · GPIO17/18, EN 9, RESET 10", fa: "فرمان‌های AT روی UART · GPIO17/18، EN 9، RESET 10" }, { en: "Replaceable, because LTE-M coverage in Iran is unconfirmed", fa: "قابل تعویض، چون پوشش LTE-M در ایران تأیید نشده است" }],
   },
   {
