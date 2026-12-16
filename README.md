@@ -199,9 +199,9 @@ In 1396 SH (2017–2018), the project owner personally designed and built an ori
 
 ## License
 
-**All rights reserved.** © 2026 ebixs. No license is granted: copying, modifying, distributing, manufacturing or otherwise using any part of this repository needs prior written permission. Viewing and forking on GitHub are allowed only as GitHub's Terms of Service provide. See [`LICENSE`](LICENSE).
+**All rights reserved.** © 2026 Ebrahim Salimi Bani (ebixs). No license is granted: copying, modifying, distributing, manufacturing or otherwise using any part of this repository needs prior written permission. Viewing and forking on GitHub are allowed only as GitHub's Terms of Service provide. See [`LICENSE`](LICENSE).
 
-**همهٔ حقوق محفوظ است.** © ۱۴۰۵ ebixs. هرگونه کپی، تغییر، توزیع، ساخت یا استفاده از این مخزن بدون اجازهٔ کتبی مجاز نیست. متن کامل در [`LICENSE`](LICENSE).
+**همهٔ حقوق محفوظ است.** © ۱۴۰۵ ابراهیم سلیمی بنی (ebixs). هرگونه کپی، تغییر، توزیع، ساخت یا استفاده از این مخزن بدون اجازهٔ کتبی مجاز نیست. متن کامل در [`LICENSE`](LICENSE).
 
 
 ### v0.2 hardware design drafts
