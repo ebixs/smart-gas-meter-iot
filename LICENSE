@@ -1,0 +1,48 @@
+Copyright (c) 2026 ebixs (https://github.com/ebixs). All rights reserved.
+
+Smart Gas Meter IoT — https://github.com/ebixs/smart-gas-meter-iot
+
+This repository and everything in it — source code, firmware, schematics,
+PCB layouts, Gerber and fabrication files, bills of materials, 3D models,
+documentation, the proposal, slides, images, the explainer video, its
+narration and subtitles, and the system design they describe — are the
+property of the copyright holder.
+
+No license is granted. Without prior written permission from the copyright
+holder, you may not copy, modify, distribute, publish, sublicense, sell,
+manufacture, or use any part of this repository, or any product, device or
+service built from it, for any purpose, commercial or non-commercial.
+
+The only exception is what the GitHub Terms of Service allow for a public
+repository: viewing it on GitHub and forking it within GitHub. A fork grants
+no further rights.
+
+To ask for permission, contact the copyright holder through
+https://github.com/ebixs.
+
+THE CONTENTS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. They describe
+a bench prototype that must never be connected to a live gas meter, gas line,
+valve, mains supply or field wiring.
+
+-------------------------------------------------------------------------------
+
+حق نشر © ۱۴۰۵ (۲۰۲۶) ebixs ‏(https://github.com/ebixs). همهٔ حقوق محفوظ است.
+
+این مخزن و همهٔ محتوای آن — کد، نرم‌افزار دستگاه، شماتیک‌ها، نقشه‌های بُرد،
+فایل‌های ساخت، فهرست قطعات، مدل‌های سه‌بعدی، مستندات، پروپوزال، اسلایدها،
+تصاویر، ویدیوی معرفی و صدا و زیرنویس آن، و طرح سامانه‌ای که شرح می‌دهند —
+متعلق به دارندهٔ حق نشر است.
+
+هیچ مجوزی داده نشده است. بدون اجازهٔ کتبی دارندهٔ حق نشر، کپی، تغییر، توزیع،
+انتشار، فروش، ساخت یا هرگونه استفاده از هر بخش این مخزن، یا از هر محصول،
+دستگاه یا خدمتی که بر پایهٔ آن ساخته شود، برای هر منظوری، تجاری یا غیرتجاری،
+مجاز نیست.
+
+تنها استثنا آن چیزی است که قوانین گیت‌هاب برای مخزن عمومی اجازه می‌دهد: دیدن
+مخزن در گیت‌هاب و فورک کردن آن درون گیت‌هاب. فورک هیچ حق دیگری نمی‌دهد.
+
+برای درخواست اجازه، از راه https://github.com/ebixs با دارندهٔ حق نشر تماس بگیرید.
+
+این محتوا «همان‌گونه که هست» و بدون هیچ ضمانتی ارائه می‌شود. این طرح یک نمونهٔ
+آزمایشگاهی است و هرگز نباید به کنتور، لولهٔ گاز، شیر، برق شهر یا سیم‌کشی میدانی
+وصل شود.
