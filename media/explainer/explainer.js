@@ -164,9 +164,9 @@ const i0 = (lt) => (lt < 0.001 ? 1 : out3(win(lt, -0.2, 0.6)));
   });
   const q = el("text", { x: TL.x + TL.w / 2, y: TL.y + TL.h / 2 + 40, "text-anchor": "middle", "font-family": "Bricolage", "font-weight": 800, "font-size": 200, fill: "var(--ink)", opacity: 0 }, svg);
   q.textContent = "?";
-  // 27 million dots: a 30 × 9 grid, each dot ~100,000 subscribers
+  // about 30 million subscribers: a 30 × 10 grid, each dot ~100,000
   const dots = [];
-  for (let r = 0; r < 9; r++) for (let c = 0; c < 30; c++) dots.push(el("circle", { cx: 160 + c * 34, cy: 680 + r * 24, r: 7, fill: "var(--ink)", opacity: 0 }, svg));
+  for (let r = 0; r < 10; r++) for (let c = 0; c < 30; c++) dots.push(el("circle", { cx: 160 + c * 34, cy: 680 + r * 24, r: 7, fill: "var(--ink)", opacity: 0 }, svg));
   const n27 = $("s02n"), cost = $("s02cost"), head = $("s02h");
   modules.s02 = {
     draw(lt, s) {
@@ -178,11 +178,11 @@ const i0 = (lt) => (lt < 0.001 ? 1 : out3(win(lt, -0.2, 0.6)));
       ghost.setAttribute("stroke-dashoffset", (-lt * 30).toFixed(1));
       fogs.setAttribute("opacity", (0.95 * (1 - win(lt, tLeak, tLeak + 2.5))).toFixed(3));
       q.setAttribute("opacity", (out3(win(lt, 1.2, 2)) * (1 - win(lt, tLeak, tLeak + 1.5))).toFixed(3));
-      const t27 = s.cue("بیست و هفت") - s.start;
-      const shown27 = win(lt, t27 - 0.5, t27 + 2.2);
-      dots.forEach((d, i) => d.setAttribute("opacity", (clamp(shown27 * dots.length - i) * 0.9).toFixed(3)));
-      show(n27, out3(win(lt, t27 - 0.4, t27 + 0.4)));
-      n27.querySelector("b").textContent = faInt(27 * sm(win(lt, t27 - 0.3, t27 + 1.6)));
+      const t30 = s.cue("سی میلیون") - s.start;
+      const shown30 = win(lt, t30 - 0.5, t30 + 2.2);
+      dots.forEach((d, i) => d.setAttribute("opacity", (clamp(shown30 * dots.length - i) * 0.9).toFixed(3)));
+      show(n27, out3(win(lt, t30 - 0.4, t30 + 0.4)));
+      n27.querySelector("b").textContent = faInt(30 * sm(win(lt, t30 - 0.3, t30 + 1.6)));
       const t4 = s.cue("چهار میلیارد") - s.start;
       show(cost, out3(win(lt, t4 - 0.5, t4 + 0.3)));
     },
@@ -259,7 +259,7 @@ function drawPartCard(state, k) {
         ["آخرین غلتکِ قرمز", ["drums"], ["drums", "magnet"]],
         ["آهنربای کوچک", ["magnet"], ["magnet", "drums"]],
         ["پالسرِ رید", ["pulser", "reed"], ["pulser", "magnet"]],
-        ["فِرم‌ور", ["reed"], ["pulser", "reed"]],
+        ["نرم‌افزارِ دستگاه", ["reed"], ["pulser", "reed"]],
       ], (lt) => ({ spin: lerp(-24, -12, sm(win(lt, 0, 2.5))), explode: lerp(1, 0, sm(win(lt, 0, 2.5))), frame: ["index", "pulser"], fill: 0.7 }));
       return tour(lt);
     },
@@ -285,7 +285,7 @@ function drawPartCard(state, k) {
   };
 }
 {
-  const ab = $("s06ab"), batt = $("s06batt");
+  const ab = $("s06ab"), batt = $("s06batt"), design = $("s06design");
   let tour = null;
   modules.s06 = {
     model(lt, s) {
@@ -304,7 +304,9 @@ function drawPartCard(state, k) {
       show(ab, out3(win(lt, tf - 0.3, tf + 0.5)) * (1 - win(lt, s.cue("بُردِ مودمِ") - s.start - 0.3, s.cue("بُردِ مودمِ") - s.start + 0.2)));
       const flip = Math.floor(lt * 1.6) % 2;
       ab.querySelectorAll(".slot").forEach((n, i) => n.classList.toggle("on", i === flip));
+      const td = s.cue("نقشهٔ هر دو بُرد") - s.start;
       const tb = s.cue("بودجهٔ انرژیِ") - s.start;
+      show(design, out3(win(lt, td - 0.3, td + 0.5)) * (1 - win(lt, tb - 0.6, tb - 0.1)));
       show(batt, out3(win(lt, tb - 0.3, tb + 0.5)));
     },
   };
@@ -449,8 +451,8 @@ function drawPartCard(state, k) {
 // ---------- S11 honesty (2D) and S12 end (model)
 {
   const rows = [...document.querySelectorAll("#s11 .tag")], steps = [...document.querySelectorAll("#s11 .next li")], head = $("s11h"), plate = $("s11plate");
-  const CUES = ["پالس‌ها", "تعرفه", "هرگز نباید"];
-  const STEP_CUES = ["آزمونِ میدانی", "گواهی‌های", "محفظهٔ نهایی"];
+  const CUES = ["طراحیِ هر دو بُرد", "پالس‌ها", "تعرفه", "هرگز نباید"];
+  const STEP_CUES = ["ساختِ پنج نمونه", "آزمونِ میدانی", "گواهی‌های"];
   modules.s11 = {
     draw(lt, s) {
       show(head, out3(win(lt, 0.1, 0.8)));

@@ -118,6 +118,7 @@ svg.full{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
 #brand i{width:30px;height:30px;border-radius:9px;background:var(--pipe);display:inline-block}
 #chapter{font:400 22px var(--fa);color:var(--muted);margin-right:14px}
 #honest{position:absolute;left:96px;top:46px;font:400 21px var(--fa);color:var(--muted)}
+#owner{position:absolute;left:96px;top:80px;font:600 20px "Plex Mono";color:var(--muted);direction:ltr;opacity:.85}
 #progress{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--pipe);transform-origin:right center;transform:scaleX(0)}
 /* S05 */
 #s05eq{font:800 54px/1.3 "Bricolage",var(--fa);color:var(--ink)}
@@ -212,10 +213,10 @@ const html = `<!doctype html>
   <svg class="full" id="s02svg"></svg>
   <div class="col">
     <h2 class="h" id="s02h">مصرفِ واقعی، بین دو قرائت پنهان است</h2>
-    <div class="big" id="s02n" style="margin-top:160px"><b>۰</b><span>میلیون مشترک گاز</span></div>
-    <div class="chip" id="s02cost" style="font-size:27px"><i style="background:var(--red)"></i>برآورد هزینهٔ هوشمندسازی: حدود ۴ میلیارد دلار</div>
+    <div class="big" id="s02n" style="margin-top:160px"><b>۰</b><span>میلیون مشترک گاز؛ هر کنتور، گاهی چند واحد</span></div>
+    <div class="chip" id="s02cost" style="font-size:27px"><i style="background:var(--red)"></i>برآورد هوشمندسازی ۲۷ میلیون مشترک: حدود ۴ میلیارد دلار</div>
   </div>
-  <div class="src">منبع: رضا نوشادی، شرکت مهندسی و توسعهٔ گاز، خبرگزاری مهر، ۱۳ مرداد ۱۴۰۳. نمودار مصرف فقط شکلی نمایشی است.</div>
+  <div class="src">منبع: خبرگزاری مهر، ۱۳ مرداد ۱۴۰۳ (۲۷ میلیون، ۴ میلیارد دلار) · ۱۹ بهمن ۱۴۰۴ (تهران ۴٫۱ میلیون = ۱۳٪ مشترکان کشور). نمودار مصرف نمایشی است.</div>
 </section>
 
 <section class="scene" id="s03">
@@ -241,6 +242,7 @@ const html = `<!doctype html>
 <section class="scene" id="s06">
   <div class="col" style="top:560px;gap:18px">
     <div id="s06ab"><div class="slot"><b>A</b><span>count · CRC-32</span></div><div class="slot"><b>B</b><span>count · CRC-32</span></div></div>
+    <div class="chip" id="s06design"><i style="background:var(--blue)"></i>بُرد مودم EC200U‑EU · طراحی هر دو بُرد کامل، بدون خطای DRC، هنوز ساخته نشده</div>
     <div class="chip" id="s06batt"><i></i>عمر باتری: بیش از ۱۰ سال، تخمینی و هنوز اندازه‌گیری‌نشده</div>
   </div>
 </section>
@@ -289,10 +291,11 @@ const html = `<!doctype html>
 <section class="scene" id="s11">
   <div id="s11plate"><div class="stripes"></div><div class="body"><b>فقط برای آزمایشگاه</b><span class="ltr">BENCH PROTOTYPE · NOT FOR LIVE GAS</span><p>ورودی فقط پالس شبیه‌سازی‌شده ۳٫۳ ولت. هرگز به کنتور، لولهٔ گاز، شیر، برق شهر یا سیم‌کشی میدانی وصل نشود. علامت ناهنجاری اثبات نشتی نیست.</p></div></div>
   <div class="col" style="width:640px"><h2 class="h" id="s11h">امروز کجا هستیم</h2>
+    <div class="tag"><i></i>طراحی هر دو بُرد کامل؛ هنوز ساخته نشده</div>
     <div class="tag"><i></i>پالس‌ها شبیه‌سازی‌شده‌اند</div>
     <div class="tag"><i></i>تعرفه نمایشی است</div>
     <div class="tag"><i style="background:var(--red)"></i>هرگز به کنتور یا لولهٔ گاز واقعی وصل نشود</div>
-    <ul class="next"><li>آزمون میدانی با اپراتور</li><li>گواهی‌های ایمنی و اندازه‌شناسی</li><li>طراحی محفظهٔ نهایی</li></ul>
+    <ul class="next"><li>ساخت پنج نمونه با مهندسان طراح</li><li>آزمون میدانی با مجوز شرکت گاز</li><li>گواهی‌های ایمنی و اندازه‌شناسی</li></ul>
   </div>
 </section>
 
@@ -301,13 +304,15 @@ const html = `<!doctype html>
     <div class="end h">کنتور هوشمند گاز</div>
     <div class="end lead">هر ده لیتر، شمرده می‌شود.</div>
     <div class="end mono" style="font-size:28px;font-weight:600;text-align:right;white-space:nowrap">github.com/ebixs/smart-gas-meter-iot</div>
-    <div class="end k" style="font-size:24px">نمونهٔ آزمایشگاهی متن‌باز · داده‌های شبیه‌سازی‌شده · قیمت‌های نمایشی</div>
+    <div class="end k" style="font-size:24px">نمونهٔ آزمایشگاهی · داده‌های شبیه‌سازی‌شده · قیمت‌های نمایشی</div>
+    <div class="end k" style="font-size:24px">© ۱۴۰۵ ebixs · همهٔ حقوق طرح و محتوا محفوظ است</div>
   </div>
 </section>
 
 <div id="partcard"><h3></h3><small></small><p></p></div>
 <div id="brand"><i></i>کنتور هوشمند گاز<span id="chapter"></span></div>
 <div id="honest">نمونهٔ آزمایشگاهی · داده‌های شبیه‌سازی‌شده</div>
+<div id="owner">© 2026 ebixs · github.com/ebixs/smart-gas-meter-iot</div>
 <div id="sub"><span id="subtext"></span></div>
 <div id="progress"></div>
 <script type="module">${(strip("turn.mjs") + "\n" + readFileSync(join(HERE, "explainer.js"), "utf8")
